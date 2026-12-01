@@ -1,0 +1,316 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Complete Classification of 2-Avoidable Four-Variable xyx-Formulas"
+  description: >-
+    Classifies unconditionally all 217 non-empty isomorphism classes of loopless 4-variable
+    xyx-formulas over the binary alphabet, resolving the four-variable fewer-fragments problem
+    in Section 7 of Ochem and Rosenfeld (2021). Proves that F_G is 2-avoidable if and only if
+    G contains one of 7 minimal digraphs S_1, G_2, G_3, G_4, G_5, G_6, S_10 (6 with 9 arcs,
+    1 with 10 arcs), yielding exactly 12 avoidable and 205 unavoidable classes, unavoidability
+    at <= 8 arcs, and minimum 9 fragments. Three binary images alpha(nar), beta(nar), gamma(nar)
+    of Narayana's word certify all 7 minimal classes via a shared pure-kernel descent library,
+    while reflected factor-learning DAGs refute all 5 maximal digraphs M_1..M_5 and all 7
+    incompatible pairs, establishing the 14/7 compatibility graph and 3-word cover minimum.
+    Pure-kernel Lean 4.35 + Mathlib formalization covering all 8 of 8 proved main results
+    (excluding an open rigidity conjecture for F_{G_3}; 627 audited theorems, 55 compared
+    theorems, zero sorry, zero native_decide, standard axioms only).
+    https://mathdiscoveries.org/results/xyx-formulas-on-four-variables
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["68R15", "05C20", "05A05", "68V20"]
+
+sources:
+  - title: "Complete Classification of 2-Avoidable Four-Variable xyx-Formulas"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/xyx-formulas-on-four-variables"
+    type: paper
+    location: "https://mathdiscoveries.org/results/xyx-formulas-on-four-variables"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion version 4 working paper. Covers all 8/8 proved main results, 6/6 proved
+      abstract claims, and 1/1 headline result unconditionally in pure-kernel Lean 4 (excluding
+      open Conjecture 9 on F_{G_3}; 627 audited theorems, 55 compared theorems). Generated and
+      checked by AI systems. No human mathematician has yet refereed the proof.
+  - title: "Avoidability of palindrome patterns"
+    authors:
+      - "Pascal Ochem"
+      - "Matthieu Rosenfeld"
+    id: "https://doi.org/10.37236/9593"
+    type: paper
+    location: "Electronic Journal of Combinatorics 28(1) (2021), #P1.4"
+    relationship: background
+    note: "Introduces xyx-formulas of digraphs, proves Theorem 23 (12 fragments on 4 variables), and poses the fewer-fragments problem in Section 7."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All 55 compared theorems and all 627 audited public theorems across the
+    XYXAvoid.FourVariables closure compile cleanly under leanprover/lean4:v4.35.0 with
+    Mathlib, zero sorry, zero native_decide, and only standard axioms
+    [propext, Classical.choice, Quot.sound]. An open rigidity conjecture for F_{G_3} is
+    excluded from the proved denominator. sorry_count does not count the sorry bodies of
+    the statements in Challenge.lean, which Solution.lean proves.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems discovered the three Narayana binary images, constructed the factor-learning DAG and shared Narayana descent certificates in Lean 4.35, and audited statement fidelity and the companion manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: ""
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: >-
+    All 8 Lean-proved main results passed cross-family statement-fidelity audits and full
+    axiom verification across all 627 public theorems in the closure. No human mathematician
+    has yet refereed the proof.
+
+alignment:
+  namespace: "XYXAvoid"
+  statements:
+    - source: "r16_1_1_classification_uncond"
+      lean: "XYXAvoid.r16_1_1_classification_uncond"
+      module: "Solution"
+      status: proved
+    - source: "r10_2_1_le8_unavoidable_uncond"
+      lean: "XYXAvoid.r10_2_1_le8_unavoidable_uncond"
+      module: "Solution"
+      status: proved
+    - source: "lem_mask_dichotomy_complete"
+      lean: "XYXAvoid.lem_mask_dichotomy_complete"
+      module: "Solution"
+      status: proved
+    - source: "mask4_dichotomy"
+      lean: "XYXAvoid.mask4_dichotomy"
+      module: "Solution"
+      status: proved
+    - source: "not_above_and_below"
+      lean: "XYXAvoid.not_above_and_below"
+      module: "Solution"
+      status: proved
+    - source: "lem_card_classes_complete"
+      lean: "XYXAvoid.lem_card_classes_complete"
+      module: "Solution"
+      status: proved
+    - source: "card_classes_4"
+      lean: "XYXAvoid.card_classes_4"
+      module: "Solution"
+      status: proved
+    - source: "card_all_classes_4"
+      lean: "XYXAvoid.card_all_classes_4"
+      module: "Solution"
+      status: proved
+    - source: "lem_card_avoidable_complete"
+      lean: "XYXAvoid.lem_card_avoidable_complete"
+      module: "Solution"
+      status: proved
+    - source: "card_avoidable2_classes_4"
+      lean: "XYXAvoid.card_avoidable2_classes_4"
+      module: "Solution"
+      status: proved
+    - source: "card_unavoidable2_classes_4"
+      lean: "XYXAvoid.card_unavoidable2_classes_4"
+      module: "Solution"
+      status: proved
+    - source: "card_avoidable2_9_arcs_4"
+      lean: "XYXAvoid.card_avoidable2_9_arcs_4"
+      module: "Solution"
+      status: proved
+    - source: "avoidable2_mask_iff"
+      lean: "XYXAvoid.avoidable2_mask_iff"
+      module: "Solution"
+      status: proved
+    - source: "freeze_or_desub_soundness"
+      lean: "XYXAvoid.freeze_or_desub_soundness"
+      module: "Solution"
+      status: proved
+    - source: "prop_boundary_certs_uncond"
+      lean: "XYXAvoid.prop_boundary_certs_uncond"
+      module: "Solution"
+      status: proved
+    - source: "five_maximal_unavoidable"
+      lean: "XYXAvoid.five_maximal_unavoidable"
+      module: "Solution"
+      status: proved
+    - source: "seven_minimal_2avoidable"
+      lean: "XYXAvoid.seven_minimal_2avoidable"
+      module: "Solution"
+      status: proved
+    - source: "W_alpha_avoids_S1"
+      lean: "XYXAvoid.W_alpha_avoids_S1"
+      module: "Solution"
+      status: proved
+    - source: "W_alpha_avoids_G2"
+      lean: "XYXAvoid.W_alpha_avoids_G2"
+      module: "Solution"
+      status: proved
+    - source: "W_alpha_avoids_G3"
+      lean: "XYXAvoid.W_alpha_avoids_G3"
+      module: "Solution"
+      status: proved
+    - source: "W_alpha_avoids_G4"
+      lean: "XYXAvoid.W_alpha_avoids_G4"
+      module: "Solution"
+      status: proved
+    - source: "W_alpha_avoids_G6"
+      lean: "XYXAvoid.W_alpha_avoids_G6"
+      module: "Solution"
+      status: proved
+    - source: "W_beta_avoids_G4"
+      lean: "XYXAvoid.W_beta_avoids_G4"
+      module: "Solution"
+      status: proved
+    - source: "W_beta_avoids_G5"
+      lean: "XYXAvoid.W_beta_avoids_G5"
+      module: "Solution"
+      status: proved
+    - source: "W_beta_avoids_G6"
+      lean: "XYXAvoid.W_beta_avoids_G6"
+      module: "Solution"
+      status: proved
+    - source: "W_gamma_avoids_S1"
+      lean: "XYXAvoid.W_gamma_avoids_S1"
+      module: "Solution"
+      status: proved
+    - source: "W_gamma_avoids_G6"
+      lean: "XYXAvoid.W_gamma_avoids_G6"
+      module: "Solution"
+      status: proved
+    - source: "W_gamma_avoids_S10"
+      lean: "XYXAvoid.W_gamma_avoids_S10"
+      module: "Solution"
+      status: proved
+    - source: "W_sigma_avoids_S1"
+      lean: "XYXAvoid.W_sigma_avoids_S1"
+      module: "Solution"
+      status: proved
+    - source: "W_sigma_avoids_S10"
+      lean: "XYXAvoid.W_sigma_avoids_S10"
+      module: "Solution"
+      status: proved
+    - source: "prop_joint_avoidance_uncond"
+      lean: "XYXAvoid.prop_joint_avoidance_uncond"
+      module: "Solution"
+      status: proved
+    - source: "joint7_unavoidable"
+      lean: "XYXAvoid.joint7_unavoidable"
+      module: "Solution"
+      status: proved
+    - source: "min7PairCompatible_iff"
+      lean: "XYXAvoid.min7PairCompatible_iff"
+      module: "Solution"
+      status: proved
+    - source: "W_alpha_beta_gamma_cover_min7"
+      lean: "XYXAvoid.W_alpha_beta_gamma_cover_min7"
+      module: "Solution"
+      status: proved
+    - source: "three_words_cover_min7"
+      lean: "XYXAvoid.three_words_cover_min7"
+      module: "Solution"
+      status: proved
+    - source: "no_two_words_cover_min7"
+      lean: "XYXAvoid.no_two_words_cover_min7"
+      module: "Solution"
+      status: proved
+    - source: "min_avoidable_fragments_eq_9"
+      lean: "XYXAvoid.min_avoidable_fragments_eq_9"
+      module: "Solution"
+      status: proved
+    - source: "nar_coding_complete"
+      lean: "XYXAvoid.nar_coding_complete"
+      module: "Solution"
+      status: proved
+    - source: "sigma_bifix_coding"
+      lean: "XYXAvoid.sigma_bifix_coding"
+      module: "Solution"
+      status: proved
+    - source: "min7_antichain"
+      lean: "XYXAvoid.min7_antichain"
+      module: "Solution"
+      status: proved
+    - source: "max5_antichain"
+      lean: "XYXAvoid.max5_antichain"
+      module: "Solution"
+      status: proved
+    - source: "no_min7_embeds_max5"
+      lean: "XYXAvoid.no_min7_embeds_max5"
+      module: "Solution"
+      status: proved
+    - source: "G2_embeds_G7"
+      lean: "XYXAvoid.G2_embeds_G7"
+      module: "Solution"
+      status: proved
+    - source: "G3_embeds_G8"
+      lean: "XYXAvoid.G3_embeds_G8"
+      module: "Solution"
+      status: proved
+    - source: "lt_iterMorph_length"
+      lean: "XYXAvoid.lt_iterMorph_length"
+      module: "Solution"
+      status: proved
+    - source: "lt_applyMorph_prefix_length"
+      lean: "XYXAvoid.lt_applyMorph_prefix_length"
+      module: "Solution"
+      status: proved
+    - source: "fNar_nonempty"
+      lean: "XYXAvoid.fNar_nonempty"
+      module: "Solution"
+      status: proved
+    - source: "fNar_prolongable"
+      lean: "XYXAvoid.fNar_prolongable"
+      module: "Solution"
+      status: proved
+    - source: "alpha_nonempty"
+      lean: "XYXAvoid.alpha_nonempty"
+      module: "Solution"
+      status: proved
+    - source: "beta_nonempty"
+      lean: "XYXAvoid.beta_nonempty"
+      module: "Solution"
+      status: proved
+    - source: "gamma_nonempty"
+      lean: "XYXAvoid.gamma_nonempty"
+      module: "Solution"
+      status: proved
+    - source: "fSigma_nonempty"
+      lean: "XYXAvoid.fSigma_nonempty"
+      module: "Solution"
+      status: proved
+    - source: "fSigma_prolongable"
+      lean: "XYXAvoid.fSigma_prolongable"
+      module: "Solution"
+      status: proved
+    - source: "canon4Val_lt"
+      lean: "XYXAvoid.canon4Val_lt"
+      module: "Solution"
+      status: proved
+    - source: "embedsMask_iff_bool"
+      lean: "XYXAvoid.embedsMask_iff_bool"
+      module: "Solution"
+      status: proved

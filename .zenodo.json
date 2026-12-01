@@ -1,0 +1,35 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "Complete Classification of 2-Avoidable Four-Variable xyx-Formulas (Lean 4 Formalization)",
+  "description": "Unconditional pure-kernel Lean 4.35 + Mathlib formalization classifying all 217 non-empty isomorphism classes of loopless 4-variable xyx-formulas over the binary alphabet, answering a Section 7 problem of Ochem and Rosenfeld (2021). Proves that F_G is 2-avoidable if and only if G contains one of 7 minimal digraphs S_1, G_2..G_6, S_10 (6 with 9 arcs, 1 with 10 arcs), yielding exactly 12 avoidable and 205 unavoidable classes, unavoidability at <= 8 arcs, and minimum 9 fragments. Three binary images alpha(nar), beta(nar), gamma(nar) of Narayana's word certify all 7 minimal classes, while reflected factor-learning DAGs refute all 5 maximal digraphs M_1..M_5 and all 7 incompatible pairs, establishing the exact 14/7 compatibility graph and 3-word cover minimum. Covers all 8 of 8 proved main results (excluding an open rigidity conjecture for F_{G_3}; 627 audited theorems, 55 compared theorems, zero sorry, zero native_decide, standard axioms only). AI-assisted research; no human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "combinatorics on words",
+    "xyx-formulas",
+    "Narayana word",
+    "avoidability"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/xyx-formulas-on-four-variables",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.37236/9593",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed AI-assisted formalization and proof check."
+}

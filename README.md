@@ -1,0 +1,9 @@
+# Complete Classification of 2-Avoidable Four-Variable xyx-Formulas (Lean 4 Formalization)
+
+Pure-kernel Lean 4 (`v4.35.0`) + Mathlib formalization classifying unconditionally all 217 non-empty isomorphism classes of loopless 4-variable xyx-formulas over the binary alphabet, resolving the four-variable fewer-fragments problem in Section 7 of Ochem and Rosenfeld (2021):
+
+- **Complete classification (`r16_1_1_classification_uncond`):** A loopless 4-vertex digraph $G$ defines a 2-avoidable xyx-formula if and only if at least one of 7 minimal digraphs $S_1, G_2, G_3, G_4, G_5, G_6, S_{10}$ (6 with 9 arcs, 1 with 10 arcs) embeds into $G$ as a subgraph, partitioning the 217 non-empty classes into exactly 12 2-avoidable and 205 unavoidable classes (all 197 classes with at most 8 arcs unavoidable; exact minimum 9 fragments).
+- **Boundary & joint avoidance (`prop_boundary_certs_uncond`, `prop_joint_avoidance_uncond`):** Three binary images $\alpha(\mathrm{nar})$, $\beta(\mathrm{nar})$, $\gamma(\mathrm{nar})$ of Narayana's word cover all 7 minimal classes via a shared pure-kernel descent library; all 5 maximal unavoidable digraphs $M_1, \dots, M_5$ and all 7 incompatible minimal pairs are refuted via reflected two-sided factor-learning DAGs, establishing the exact 14/7 pairwise compatibility graph and sharp 3-word cover minimum.
+- **Coverage:** 8 of 8 proved main results (100%), 6 of 6 proved abstract claims (100%), 1 of 1 headline result (100%), excluding the explicitly open polynomial-growth/rigidity conjecture for $F_{G_3}$ (627 audited public theorems, 55 compared theorems, zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
+- **Status:** Unrefereed. Generated and checked by AI systems.
+- **Companion page & working paper:** https://mathdiscoveries.org/results/xyx-formulas-on-four-variables
