@@ -6,157 +6,61 @@ Authors: Tyler B. Hughes
 module
 
 public import Mathlib.Data.Fin.Basic
-public import Mathlib.Data.List.Infix
-public import Mathlib.Data.List.OfFn
-public import Mathlib.Data.Fintype.Basic
-public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic
+public import Mathlib.Data.List.OfFn
+public import Mathlib.GroupTheory.Perm.Basic
+
+/-!
+# Two-Avoidable xyx-Formulas on Four Variables: Challenge Statements
+
+Self-contained Mathlib-only challenge specification for all 8 of 8 proved main
+results (zero project imports and zero `by` tactic blocks inside definitions so
+Palomar Comparator matches kernel expressions identically).
+-/
 
 @[expose] public section
 
-namespace XYXAvoid
+namespace XYXAvoid.Challenge
 
-section Words
-variable {α β : Type*}
-
-def prefixOf (W : ℕ → α) (n : ℕ) : List α :=
+/-- Length-`n` prefix of an infinite word `W : ℕ → α`. -/
+def prefixOf {α : Type*} (W : ℕ → α) (n : ℕ) : List α :=
   List.ofFn fun i : Fin n => W i.val
 
-
-def IsFactorInf (u : List α) (W : ℕ → α) : Prop :=
+/-- Contiguous factor occurrence of `u` inside an infinite word `W : ℕ → α`. -/
+def IsFactorInf {α : Type*} (u : List α) (W : ℕ → α) : Prop :=
   ∃ i : ℕ, ∀ j (hj : j < u.length), W (i + j) = u[j]
 
-end Words
-
-section Digraphs
-
+/-- A loopless directed graph on vertex type `V`. -/
 structure LooplessDigraph (V : Type*) where
   adj : V → V → Prop
   loopless : ∀ v : V, ¬ adj v v
 
+/-- A vertex-bijective subgraph embedding `H ↪ G`. -/
 structure DigraphEmb {V₁ V₂ : Type*} (H : LooplessDigraph V₁) (G : LooplessDigraph V₂) where
   toEquiv : V₁ ≃ V₂
   map_adj : ∀ {u v : V₁}, H.adj u v → G.adj (toEquiv u) (toEquiv v)
 
+/-- Occurrence of the XYX-formula of `G` in an infinite word `W : ℕ → α`. -/
 def OccursDigraphInf {V α : Type*} (G : LooplessDigraph V) (W : ℕ → α) : Prop :=
   ∃ h : V → List α, (∀ v, h v ≠ []) ∧ ∀ u v, G.adj u v → IsFactorInf (h u ++ h v ++ h u) W
 
+/-- An infinite word `W` avoids the XYX-formula of `G`. -/
 def AvoidsDigraphInf {V α : Type*} (G : LooplessDigraph V) (W : ℕ → α) : Prop :=
   ¬ OccursDigraphInf G W
 
+/-- The XYX-formula of `G` is 2-avoidable iff some infinite binary word avoids it. -/
 def Avoidable2 {V : Type*} (G : LooplessDigraph V) : Prop :=
   ∃ W : ℕ → Bool, AvoidsDigraphInf G W
 
-end Digraphs
-
-section Morphisms
-variable {α β : Type*}
-
-def applyMorph (f : α → List β) (w : List α) : List β :=
-  w.flatMap f
-
-def iterMorph (f : α → List α) : ℕ → List α → List α
-  | 0, w => w
-  | n + 1, w => applyMorph f (iterMorph f n w)
-
-theorem lt_iterMorph_length (f : α → List α) (a₀ : α) (hne : ∀ a, f a ≠ [])
-    (hprol : ∃ t, f a₀ = a₀ :: t ∧ t ≠ []) (n : ℕ) :
-    n < (iterMorph f n [a₀]).length := by sorry
-
-def fixedPoint (f : α → List α) (a₀ : α) (hne : ∀ a, f a ≠ [])
-    (hprol : ∃ t, f a₀ = a₀ :: t ∧ t ≠ []) (i : ℕ) : α :=
-  (iterMorph f i [a₀])[i]'(lt_iterMorph_length f a₀ hne hprol i)
-
-theorem lt_applyMorph_prefix_length (τ : α → List β) (hτ : ∀ a, τ a ≠ []) (W : ℕ → α) (i : ℕ) :
-    i < (applyMorph τ (prefixOf W (i + 1))).length := by sorry
-
-def applyMorphInf (τ : α → List β) (hτ : ∀ a, τ a ≠ []) (W : ℕ → α) (i : ℕ) : β :=
-  (applyMorph τ (prefixOf W (i + 1)))[i]'(lt_applyMorph_prefix_length τ hτ W i)
-
-def IsPrefixCode (f : α → List β) : Prop :=
-  ∀ a b : α, a ≠ b → ¬ (f a <+: f b)
-
-def IsSuffixCode (f : α → List β) : Prop :=
-  ∀ a b : α, a ≠ b → ¬ (f a <:+ f b)
-
-def fNar : Fin 3 → List (Fin 3)
-  | 0 => [0, 1]
-  | 1 => [2]
-  | 2 => [0]
-
-theorem fNar_nonempty : ∀ a : Fin 3, fNar a ≠ [] := by sorry
-
-theorem fNar_prolongable : ∃ t : List (Fin 3), fNar 0 = 0 :: t ∧ t ≠ [] := by sorry
-
-def nar : ℕ → Fin 3 :=
-  fixedPoint fNar 0 fNar_nonempty fNar_prolongable
-
-def alpha : Fin 3 → List Bool
-  | 0 => [false]
-  | 1 => [true, true]
-  | 2 => [false, true]
-
-theorem alpha_nonempty : ∀ a : Fin 3, alpha a ≠ [] := by sorry
-
-def beta : Fin 3 → List Bool
-  | 0 => [false, true]
-  | 1 => [false]
-  | 2 => [false, true, true, false]
-
-theorem beta_nonempty : ∀ a : Fin 3, beta a ≠ [] := by sorry
-
-def gamma : Fin 3 → List Bool
-  | 0 => [false, false, true]
-  | 1 => [true, false, false, true]
-  | 2 => [true, false, true]
-
-theorem gamma_nonempty : ∀ a : Fin 3, gamma a ≠ [] := by sorry
-
-def W_alpha : ℕ → Bool :=
-  applyMorphInf alpha alpha_nonempty nar
-
-def W_beta : ℕ → Bool :=
-  applyMorphInf beta beta_nonempty nar
-
-def W_gamma : ℕ → Bool :=
-  applyMorphInf gamma gamma_nonempty nar
-
-def narBigram (a b : Fin 3) : Bool :=
-  match a.val, b.val with
-  | 0, 0 => true
-  | 0, 1 => true
-  | 1, 0 => true
-  | 1, 2 => true
-  | 2, 0 => true
-  | _, _ => false
-
-def ValidNar : List (Fin 3) → Prop
-  | [] => True
-  | [_] => True
-  | a :: b :: t => narBigram a b = true ∧ ValidNar (b :: t)
-
-def fSigma : Bool → List Bool
-  | false => [false, false, true, false, true, true]
-  | true => [false, false, true, true, false, false, true]
-
-theorem fSigma_nonempty : ∀ a : Bool, fSigma a ≠ [] := by sorry
-
-theorem fSigma_prolongable : ∃ t : List Bool, fSigma false = false :: t ∧ t ≠ [] := by sorry
-
-def W_sigma : ℕ → Bool :=
-  fixedPoint fSigma false fSigma_nonempty fSigma_prolongable
-
-end Morphisms
-
+/-- Total word-length measure of an assignment `h : V → List α`. -/
 def occMeasure {V α : Type*} [Fintype V] (h : V → List α) : ℕ :=
   ∑ v : V, (h v).length
 
-section CensusDefs
-
+/-- 12-bit mask representing a loopless digraph on `Fin 4`. -/
 abbrev Mask4 := Fin 4096
 
+/-- Powers of 2 for the 12 arc positions. -/
 def pow2 (i : Fin 12) : ℕ :=
   match i.val with
   | 0 => 1
@@ -172,10 +76,11 @@ def pow2 (i : Fin 12) : ℕ :=
   | 10 => 1024
   | _ => 2048
 
-
+/-- Bit `i` of a natural number `m`. -/
 def hasBit (m : ℕ) (i : Fin 12) : Bool :=
   (m / pow2 i) % 2 == 1
 
+/-- Pack 12 booleans into a 12-bit natural number. -/
 def packBits (b : Fin 12 → Bool) : ℕ :=
   (if b 0 then 1 else 0) +
   (if b 1 then 2 else 0) +
@@ -190,6 +95,7 @@ def packBits (b : Fin 12 → Bool) : ℕ :=
   (if b 10 then 1024 else 0) +
   (if b 11 then 2048 else 0)
 
+/-- Enumeration of the 12 ordered pairs `(u, v)` of distinct vertices in `Fin 4`. -/
 def arcOfIdx (i : Fin 12) : Fin 4 × Fin 4 :=
   match i.val with
   | 0 => (0, 1)
@@ -205,6 +111,7 @@ def arcOfIdx (i : Fin 12) : Fin 4 × Fin 4 :=
   | 10 => (3, 1)
   | _ => (3, 2)
 
+/-- Arc index `Fin 12` for an ordered pair `(u, v)` of distinct vertices in `Fin 4`. -/
 def idxOfArc (u v : Fin 4) : Fin 12 :=
   match u.val, v.val with
   | 0, 1 => 0
@@ -221,13 +128,16 @@ def idxOfArc (u v : Fin 4) : Fin 12 :=
   | 3, 2 => 11
   | _, _ => 0
 
+/-- Convert a 12-bit mask `m : Mask4` into a `LooplessDigraph (Fin 4)`. -/
 def maskToDigraph (m : Mask4) : LooplessDigraph (Fin 4) where
   adj u v := u ≠ v ∧ hasBit m.val (idxOfArc u v) = true
   loopless _ h := h.1 rfl
 
+/-- Number of arcs (popcount) of a 12-bit mask. -/
 def arcCount (m : ℕ) : ℕ :=
   (List.finRange 12).countP (fun i => hasBit m i)
 
+/-- Helper to build a function `Fin 4 → Fin 4`. -/
 def mkPerm4 (a b c d : Fin 4) (x : Fin 4) : Fin 4 :=
   match x.val with
   | 0 => a
@@ -235,6 +145,7 @@ def mkPerm4 (a b c d : Fin 4) (x : Fin 4) : Fin 4 :=
   | 2 => c
   | _ => d
 
+/-- Explicit enumeration of all 24 permutations of `Fin 4` in lexicographic order. -/
 def perm4Fun (k : Fin 24) : Fin 4 → Fin 4 :=
   match k.val with
   | 0  => mkPerm4 0 1 2 3
@@ -262,6 +173,7 @@ def perm4Fun (k : Fin 24) : Fin 4 → Fin 4 :=
   | 22 => mkPerm4 3 2 0 1
   | _  => mkPerm4 3 2 1 0
 
+/-- Inverse index of each of the 24 permutations in `S_4`. -/
 def perm4InvIdx (k : Fin 24) : Fin 24 :=
   match k.val with
   | 0  => 0
@@ -289,106 +201,50 @@ def perm4InvIdx (k : Fin 24) : Fin 24 :=
   | 22 => 17
   | _  => 23
 
+/-- Action of permutation `k` on arc index `i`. -/
 def permArc (k : Fin 24) (i : Fin 12) : Fin 12 :=
   let p := arcOfIdx i
   idxOfArc (perm4Fun k p.1) (perm4Fun k p.2)
 
+/-- Inverse action of permutation `k` on arc index `j`. -/
 def permArcInv (k : Fin 24) (j : Fin 12) : Fin 12 :=
   permArc (perm4InvIdx k) j
 
+/-- Action of permutation `k ∈ S_4` on a 12-bit digraph mask (as a `Nat`). -/
 def permMaskNat (k : Fin 24) (m : ℕ) : ℕ :=
   packBits (fun j => hasBit m (permArcInv k j))
 
+/-- Canonical `S_4`-orbit representative value of `m : Mask4`. -/
 def canon4Val (m : Mask4) : ℕ :=
   (List.finRange 24).foldl (fun acc k => Nat.min acc (permMaskNat k m.val)) m.val
 
-theorem canon4Val_lt (m : Mask4) : canon4Val m < 4096 := by sorry
-
+/-- Canonical `S_4`-orbit representative `canon4 : Mask4 → Mask4`. -/
 def canon4 (m : Mask4) : Mask4 :=
-  ⟨canon4Val m, canon4Val_lt m⟩
+  Fin.ofNat 4096 (canon4Val m)
 
+/-- All isomorphism classes of loopless digraphs on `Fin 4` (including the empty digraph). -/
 def allClasses4 : Finset Mask4 :=
   Finset.image canon4 Finset.univ
 
+/-- All non-empty isomorphism classes of loopless digraphs on `Fin 4`. -/
 def nonemptyClasses4 : Finset Mask4 :=
   allClasses4.filter (fun m => m.val ≠ 0)
 
-def permMaskFast (k m : ℕ) : ℕ :=
-  let b0 := m % 2; let m1 := m / 2
-  let b1 := m1 % 2; let m2 := m1 / 2
-  let b2 := m2 % 2; let m3 := m2 / 2
-  let b3 := m3 % 2; let m4 := m3 / 2
-  let b4 := m4 % 2; let m5 := m4 / 2
-  let b5 := m5 % 2; let m6 := m5 / 2
-  let b6 := m6 % 2; let m7 := m6 / 2
-  let b7 := m7 % 2; let m8 := m7 / 2
-  let b8 := m8 % 2; let m9 := m8 / 2
-  let b9 := m9 % 2; let m10 := m9 / 2
-  let b10 := m10 % 2; let b11 := m10 / 2 % 2
-  match k with
-  |  0 => b0 + b1 * 2 + b2 * 4 + b3 * 8 + b4 * 16 + b5 * 32 + b6 * 64 + b7 * 128 + b8 * 256 + b9 * 512 + b10 * 1024 + b11 * 2048
-  |  1 => b0 + b2 * 2 + b1 * 4 + b3 * 8 + b5 * 16 + b4 * 32 + b9 * 64 + b10 * 128 + b11 * 256 + b6 * 512 + b7 * 1024 + b8 * 2048
-  |  2 => b1 + b0 * 2 + b2 * 4 + b6 * 8 + b7 * 16 + b8 * 32 + b3 * 64 + b4 * 128 + b5 * 256 + b9 * 512 + b11 * 1024 + b10 * 2048
-  |  3 => b2 + b0 * 2 + b1 * 4 + b9 * 8 + b10 * 16 + b11 * 32 + b3 * 64 + b5 * 128 + b4 * 256 + b6 * 512 + b8 * 1024 + b7 * 2048
-  |  4 => b1 + b2 * 2 + b0 * 4 + b6 * 8 + b8 * 16 + b7 * 32 + b9 * 64 + b11 * 128 + b10 * 256 + b3 * 512 + b4 * 1024 + b5 * 2048
-  |  5 => b2 + b1 * 2 + b0 * 4 + b9 * 8 + b11 * 16 + b10 * 32 + b6 * 64 + b8 * 128 + b7 * 256 + b3 * 512 + b5 * 1024 + b4 * 2048
-  |  6 => b3 + b4 * 2 + b5 * 4 + b0 * 8 + b1 * 16 + b2 * 32 + b7 * 64 + b6 * 128 + b8 * 256 + b10 * 512 + b9 * 1024 + b11 * 2048
-  |  7 => b3 + b5 * 2 + b4 * 4 + b0 * 8 + b2 * 16 + b1 * 32 + b10 * 64 + b9 * 128 + b11 * 256 + b7 * 512 + b6 * 1024 + b8 * 2048
-  |  8 => b6 + b7 * 2 + b8 * 4 + b1 * 8 + b0 * 16 + b2 * 32 + b4 * 64 + b3 * 128 + b5 * 256 + b11 * 512 + b9 * 1024 + b10 * 2048
-  |  9 => b9 + b10 * 2 + b11 * 4 + b2 * 8 + b0 * 16 + b1 * 32 + b5 * 64 + b3 * 128 + b4 * 256 + b8 * 512 + b6 * 1024 + b7 * 2048
-  | 10 => b6 + b8 * 2 + b7 * 4 + b1 * 8 + b2 * 16 + b0 * 32 + b11 * 64 + b9 * 128 + b10 * 256 + b4 * 512 + b3 * 1024 + b5 * 2048
-  | 11 => b9 + b11 * 2 + b10 * 4 + b2 * 8 + b1 * 16 + b0 * 32 + b8 * 64 + b6 * 128 + b7 * 256 + b5 * 512 + b3 * 1024 + b4 * 2048
-  | 12 => b4 + b3 * 2 + b5 * 4 + b7 * 8 + b6 * 16 + b8 * 32 + b0 * 64 + b1 * 128 + b2 * 256 + b10 * 512 + b11 * 1024 + b9 * 2048
-  | 13 => b5 + b3 * 2 + b4 * 4 + b10 * 8 + b9 * 16 + b11 * 32 + b0 * 64 + b2 * 128 + b1 * 256 + b7 * 512 + b8 * 1024 + b6 * 2048
-  | 14 => b7 + b6 * 2 + b8 * 4 + b4 * 8 + b3 * 16 + b5 * 32 + b1 * 64 + b0 * 128 + b2 * 256 + b11 * 512 + b10 * 1024 + b9 * 2048
-  | 15 => b10 + b9 * 2 + b11 * 4 + b5 * 8 + b3 * 16 + b4 * 32 + b2 * 64 + b0 * 128 + b1 * 256 + b8 * 512 + b7 * 1024 + b6 * 2048
-  | 16 => b8 + b6 * 2 + b7 * 4 + b11 * 8 + b9 * 16 + b10 * 32 + b1 * 64 + b2 * 128 + b0 * 256 + b4 * 512 + b5 * 1024 + b3 * 2048
-  | 17 => b11 + b9 * 2 + b10 * 4 + b8 * 8 + b6 * 16 + b7 * 32 + b2 * 64 + b1 * 128 + b0 * 256 + b5 * 512 + b4 * 1024 + b3 * 2048
-  | 18 => b4 + b5 * 2 + b3 * 4 + b7 * 8 + b8 * 16 + b6 * 32 + b10 * 64 + b11 * 128 + b9 * 256 + b0 * 512 + b1 * 1024 + b2 * 2048
-  | 19 => b5 + b4 * 2 + b3 * 4 + b10 * 8 + b11 * 16 + b9 * 32 + b7 * 64 + b8 * 128 + b6 * 256 + b0 * 512 + b2 * 1024 + b1 * 2048
-  | 20 => b7 + b8 * 2 + b6 * 4 + b4 * 8 + b5 * 16 + b3 * 32 + b11 * 64 + b10 * 128 + b9 * 256 + b1 * 512 + b0 * 1024 + b2 * 2048
-  | 21 => b10 + b11 * 2 + b9 * 4 + b5 * 8 + b4 * 16 + b3 * 32 + b8 * 64 + b7 * 128 + b6 * 256 + b2 * 512 + b0 * 1024 + b1 * 2048
-  | 22 => b8 + b7 * 2 + b6 * 4 + b11 * 8 + b10 * 16 + b9 * 32 + b4 * 64 + b5 * 128 + b3 * 256 + b1 * 512 + b2 * 1024 + b0 * 2048
-  |  _ => b11 + b10 * 2 + b9 * 4 + b8 * 8 + b7 * 16 + b6 * 32 + b5 * 64 + b4 * 128 + b3 * 256 + b2 * 512 + b1 * 1024 + b0 * 2048
+def S1_mask  : Mask4 := 511
+def G2_mask  : Mask4 := 2303
+def G3_mask  : Mask4 := 895
+def G4_mask  : Mask4 := 3295
+def G5_mask  : Mask4 := 1887
+def G6_mask  : Mask4 := 3511
+def S10_mask : Mask4 := 3455
 
-def subMask (m₁ m₂ : ℕ) : Bool :=
-  (List.finRange 12).all (fun i => !hasBit m₁ i || hasBit m₂ i)
+def M1_mask  : Mask4 := 1791
+def M2_mask  : Mask4 := 1407
+def M3_mask  : Mask4 := 2431
+def M4_mask  : Mask4 := 3423
+def M5_mask  : Mask4 := 3487
 
-def subMaskFast (m₁ m₂ : ℕ) : Bool :=
-  let rec go : ℕ → ℕ → ℕ → Bool
-    | 0, _, _ => true
-    | n + 1, a, b => (!(a % 2 == 1) || (b % 2 == 1)) && go n (a / 2) (b / 2)
-  go 12 m₁ m₂
-
-def embedsMask (m₁ m₂ : Mask4) : Prop :=
-  ∃ k : Fin 24, subMask (permMaskNat k m₁.val) m₂.val = true
-
-def embedsMaskBool (m₁ m₂ : ℕ) : Bool :=
-  (List.range 24).any (fun k => subMaskFast (permMaskFast k m₁) m₂)
-
-theorem embedsMask_iff_bool (m₁ m₂ : Mask4) :
-    embedsMask m₁ m₂ ↔ embedsMaskBool m₁.val m₂.val = true := by sorry
-
-instance instDecidableEmbedsMask (m₁ m₂ : Mask4) : Decidable (embedsMask m₁ m₂) :=
-  decidable_of_iff (embedsMaskBool m₁.val m₂.val = true) (embedsMask_iff_bool m₁ m₂).symm
-
-def S1_mask  : Mask4 := ⟨511, of_decide_eq_true rfl⟩
-def G2_mask  : Mask4 := ⟨2303, of_decide_eq_true rfl⟩
-def G3_mask  : Mask4 := ⟨895, of_decide_eq_true rfl⟩
-def G4_mask  : Mask4 := ⟨3295, of_decide_eq_true rfl⟩
-def G5_mask  : Mask4 := ⟨1887, of_decide_eq_true rfl⟩
-def G6_mask  : Mask4 := ⟨3511, of_decide_eq_true rfl⟩
-def S10_mask : Mask4 := ⟨3455, of_decide_eq_true rfl⟩
-
-def G7_mask  : Mask4 := ⟨2815, of_decide_eq_true rfl⟩
-def G8_mask  : Mask4 := ⟨2943, of_decide_eq_true rfl⟩
-
-def M1_mask  : Mask4 := ⟨1791, of_decide_eq_true rfl⟩
-def M2_mask  : Mask4 := ⟨1407, of_decide_eq_true rfl⟩
-def M3_mask  : Mask4 := ⟨2431, of_decide_eq_true rfl⟩
-def M4_mask  : Mask4 := ⟨3423, of_decide_eq_true rfl⟩
-def M5_mask  : Mask4 := ⟨3487, of_decide_eq_true rfl⟩
-
+/-- The 7 minimal 2-avoidable 4-vertex loopless digraph masks: `S1, G2, G3, G4, G5, G6, S10`. -/
 def min7Masks (i : Fin 7) : Mask4 :=
   match i.val with
   | 0 => S1_mask
@@ -399,6 +255,7 @@ def min7Masks (i : Fin 7) : Mask4 :=
   | 5 => G6_mask
   | _ => S10_mask
 
+/-- The 5 maximal unavoidable 4-vertex loopless digraph masks: `M1..M5`. -/
 def max5Masks (j : Fin 5) : Mask4 :=
   match j.val with
   | 0 => M1_mask
@@ -414,45 +271,110 @@ def G4_graph  : LooplessDigraph (Fin 4) := maskToDigraph G4_mask
 def G5_graph  : LooplessDigraph (Fin 4) := maskToDigraph G5_mask
 def G6_graph  : LooplessDigraph (Fin 4) := maskToDigraph G6_mask
 def S10_graph : LooplessDigraph (Fin 4) := maskToDigraph S10_mask
-def G7_graph  : LooplessDigraph (Fin 4) := maskToDigraph G7_mask
-def G8_graph  : LooplessDigraph (Fin 4) := maskToDigraph G8_mask
 
 def min7Graph (i : Fin 7) : LooplessDigraph (Fin 4) := maskToDigraph (min7Masks i)
 def max5Graph (j : Fin 5) : LooplessDigraph (Fin 4) := maskToDigraph (max5Masks j)
 
+/-- Upward-closure predicate: at least one of the 7 minimal digraphs embeds into `c`. -/
 def isAboveMin7 (c : Mask4) : Prop :=
-  ∃ i : Fin 7, embedsMask (min7Masks i) c
+  ∃ i : Fin 7, Nonempty (DigraphEmb (min7Graph i) (maskToDigraph c))
 
+/-- Downward-closure predicate: `c` embeds into at least one of the 5 maximal digraphs. -/
 def isBelowMax5 (c : Mask4) : Prop :=
-  ∃ j : Fin 5, embedsMask c (max5Masks j)
+  ∃ j : Fin 5, Nonempty (DigraphEmb (maskToDigraph c) (max5Graph j))
 
-instance instDecidableIsAboveMin7 (c : Mask4) : Decidable (isAboveMin7 c) :=
-  inferInstanceAs (Decidable (∃ i : Fin 7, embedsMask (min7Masks i) c))
-
-def avoidableClasses4 : Finset Mask4 :=
+open Classical in
+/-- The `Finset` of avoidable non-empty isomorphism classes. -/
+noncomputable def avoidableClasses4 : Finset Mask4 :=
   nonemptyClasses4.filter isAboveMin7
 
-def unavoidableClasses4 : Finset Mask4 :=
+open Classical in
+/-- The `Finset` of unavoidable non-empty isomorphism classes. -/
+noncomputable def unavoidableClasses4 : Finset Mask4 :=
   nonemptyClasses4.filter (fun c => ¬ isAboveMin7 c)
 
+/-- Apply a morphism letter-by-letter to a finite word. -/
+def applyMorph {α β : Type*} (f : α → List β) (w : List α) : List β :=
+  w.flatMap f
+
+/-- Iterate an endomorphism `f` `n` times on a finite word. -/
+def iterMorph {α : Type*} (f : α → List α) : ℕ → List α → List α
+  | 0, w => w
+  | n + 1, w => applyMorph f (iterMorph f n w)
+
+/-- Narayana morphism `fNar : Fin 3 → List (Fin 3)` (`0 ↦ 01, 1 ↦ 2, 2 ↦ 0`). -/
+def fNar : Fin 3 → List (Fin 3)
+  | 0 => [0, 1]
+  | 1 => [2]
+  | 2 => [0]
+
+/-- The infinite Narayana word `nar = fNar^ω(0)`. -/
+def nar (i : ℕ) : Fin 3 := (iterMorph fNar i [0]).getD i 0
+
+/-- Binary morphism `α : Fin 3 → List Bool` (`0 ↦ 0, 1 ↦ 11, 2 ↦ 01`). -/
+def alpha : Fin 3 → List Bool
+  | 0 => [false]
+  | 1 => [true, true]
+  | 2 => [false, true]
+
+/-- Binary morphism `β : Fin 3 → List Bool` (`0 ↦ 01, 1 ↦ 0, 2 ↦ 0110`). -/
+def beta : Fin 3 → List Bool
+  | 0 => [false, true]
+  | 1 => [false]
+  | 2 => [false, true, true, false]
+
+/-- Binary morphism `γ : Fin 3 → List Bool` (`0 ↦ 001, 1 ↦ 1001, 2 ↦ 101`). -/
+def gamma : Fin 3 → List Bool
+  | 0 => [false, false, true]
+  | 1 => [true, false, false, true]
+  | 2 => [true, false, true]
+
+/-- `W_alpha = α(nar)`. -/
+def W_alpha (i : ℕ) : Bool := (applyMorph alpha (prefixOf nar (i + 1))).getD i false
+
+/-- `W_beta = β(nar)`. -/
+def W_beta (i : ℕ) : Bool := (applyMorph beta (prefixOf nar (i + 1))).getD i false
+
+/-- `W_gamma = γ(nar)`. -/
+def W_gamma (i : ℕ) : Bool := (applyMorph gamma (prefixOf nar (i + 1))).getD i false
+
+/-- The binary bifix morphism `σ : Bool → List Bool`: `0 ↦ 001011`, `1 ↦ 0011001`. -/
+def fSigma : Bool → List Bool
+  | false => [false, false, true, false, true, true]
+  | true => [false, false, true, true, false, false, true]
+
+/-- The infinite binary fixed point `W_sigma = fSigma^ω(0)`. -/
+def W_sigma (i : ℕ) : Bool := (iterMorph fSigma i [false]).getD i false
+
+/-- Two minimal classes `i, j : Fin 7` are jointly 2-avoidable when a single infinite binary
+word avoids both. -/
 def min7PairCompatible (i j : Fin 7) : Prop :=
   ∃ W : ℕ → Bool, AvoidsDigraphInf (min7Graph i) W ∧ AvoidsDigraphInf (min7Graph j) W
 
-end CensusDefs
+/-! ### Compared main results (8 of 8 proved main results) -/
 
--- Compared theorems (44 theorems matching Solution.lean identically)
-theorem r16_1_1_classification_uncond (G : LooplessDigraph (Fin 4)) :
-    Avoidable2 G ↔ ∃ i : Fin 7, Nonempty (DigraphEmb (min7Graph i) G) := by sorry
-theorem r10_2_1_le8_unavoidable_uncond (m : Mask4) (h8 : arcCount m.val ≤ 8) :
-    ¬ Avoidable2 (maskToDigraph m) := by sorry
+/-- Classification: a loopless 4-vertex digraph is 2-avoidable iff one of the 7 minimal
+digraphs `S1, G2, G3, G4, G5, G6, S10` embeds into it. -/
+theorem four_var_classification_uncond (G : LooplessDigraph (Fin 4)) :
+    Avoidable2 G ↔ ∃ i : Fin 7, Nonempty (DigraphEmb (min7Graph i) G) := by
+  sorry
+
+/-- No loopless 4-vertex digraph with at most 8 arcs is 2-avoidable. -/
+theorem four_var_le8_unavoidable_uncond (m : Mask4) (h8 : arcCount m.val ≤ 8) :
+    ¬ Avoidable2 (maskToDigraph m) := by
+  sorry
+
+/-- Every mask lies above `min7` or below `max5`, and never both. -/
 theorem lem_mask_dichotomy_complete (m : Mask4) :
-    (isAboveMin7 m ∨ isBelowMax5 m) ∧ ¬ (isAboveMin7 m ∧ isBelowMax5 m) := by sorry
-theorem mask4_dichotomy (m : Mask4) : isAboveMin7 m ∨ isBelowMax5 m := by sorry
-theorem not_above_and_below (c : Mask4) : ¬ (isAboveMin7 c ∧ isBelowMax5 c) := by sorry
+    (isAboveMin7 m ∨ isBelowMax5 m) ∧ ¬ (isAboveMin7 m ∧ isBelowMax5 m) := by
+  sorry
+
+/-- There are 217 non-empty and 218 total `S_4` classes of loopless 4-vertex digraphs. -/
 theorem lem_card_classes_complete :
-    nonemptyClasses4.card = 217 ∧ allClasses4.card = 218 := by sorry
-theorem card_classes_4 : nonemptyClasses4.card = 217 := by sorry
-theorem card_all_classes_4 : allClasses4.card = 218 := by sorry
+    nonemptyClasses4.card = 217 ∧ allClasses4.card = 218 := by
+  sorry
+
+/-- Exactly 12 classes are 2-avoidable, 205 are not, and 6 avoidable classes have 9 arcs. -/
 theorem lem_card_avoidable_complete :
     avoidableClasses4.card = 12 ∧
     unavoidableClasses4.card = 205 ∧
@@ -462,18 +384,10 @@ theorem lem_card_avoidable_complete :
     (letI := Classical.decPred (fun c : Mask4 => ¬ Avoidable2 (maskToDigraph c))
      (nonemptyClasses4.filter (fun c => ¬ Avoidable2 (maskToDigraph c))).card = 205) ∧
     (letI := Classical.decPred (fun c : Mask4 => arcCount c.val = 9 ∧ Avoidable2 (maskToDigraph c))
-     (nonemptyClasses4.filter (fun c => arcCount c.val = 9 ∧ Avoidable2 (maskToDigraph c))).card = 6) := by sorry
-theorem card_avoidable2_classes_4 :
-    letI := Classical.decPred (fun c : Mask4 => Avoidable2 (maskToDigraph c))
-    (nonemptyClasses4.filter (fun c => Avoidable2 (maskToDigraph c))).card = 12 := by sorry
-theorem card_unavoidable2_classes_4 :
-    letI := Classical.decPred (fun c : Mask4 => ¬ Avoidable2 (maskToDigraph c))
-    (nonemptyClasses4.filter (fun c => ¬ Avoidable2 (maskToDigraph c))).card = 205 := by sorry
-theorem card_avoidable2_9_arcs_4 :
-    letI := Classical.decPred (fun c : Mask4 => arcCount c.val = 9 ∧ Avoidable2 (maskToDigraph c))
-    (nonemptyClasses4.filter (fun c => arcCount c.val = 9 ∧ Avoidable2 (maskToDigraph c))).card = 6 := by sorry
-theorem avoidable2_mask_iff (m : Mask4) :
-    Avoidable2 (maskToDigraph m) ↔ isAboveMin7 m := by sorry
+     (nonemptyClasses4.filter (fun c => arcCount c.val = 9 ∧ Avoidable2 (maskToDigraph c))).card = 6) := by
+  sorry
+
+/-- Soundness of the freeze-or-desubstitute descent checker. -/
 theorem freeze_or_desub_soundness {V α State : Type*} [Fintype V]
     (G : LooplessDigraph V) (W : ℕ → α)
     (freeVars : State → ℕ) (Sat : State → ℕ → Prop) (Cert : Set State) (s₀ : State)
@@ -484,7 +398,11 @@ theorem freeze_or_desub_soundness {V α State : Type*} [Fintype V]
     (hclosed : ∀ s ∈ Cert, ∀ μ : ℕ, Sat s μ →
       (∃ s' ∈ Cert, freeVars s' < freeVars s ∧ ∃ μ' : ℕ, Sat s' μ') ∨
       (∃ s' ∈ Cert, freeVars s' = freeVars s ∧ ∃ μ' < μ, Sat s' μ')) :
-    AvoidsDigraphInf G W := by sorry
+    AvoidsDigraphInf G W := by
+  sorry
+
+/-- Boundary certificates: `M1..M5` are not 2-avoidable, and the 13 avoidance pairs for
+`W_alpha`, `W_beta`, `W_gamma`, `W_sigma` hold. -/
 theorem prop_boundary_certs_uncond :
     (∀ j : Fin 5, ¬ Avoidable2 (max5Graph j)) ∧
     (AvoidsDigraphInf S1_graph W_alpha ∧ AvoidsDigraphInf G2_graph W_alpha ∧
@@ -494,22 +412,11 @@ theorem prop_boundary_certs_uncond :
      AvoidsDigraphInf G6_graph W_beta) ∧
     (AvoidsDigraphInf S1_graph W_gamma ∧ AvoidsDigraphInf G6_graph W_gamma ∧
      AvoidsDigraphInf S10_graph W_gamma) ∧
-    (AvoidsDigraphInf S1_graph W_sigma ∧ AvoidsDigraphInf S10_graph W_sigma) := by sorry
-theorem five_maximal_unavoidable : ∀ j : Fin 5, ¬ Avoidable2 (max5Graph j) := by sorry
-theorem seven_minimal_2avoidable : ∀ i : Fin 7, Avoidable2 (min7Graph i) := by sorry
-theorem W_alpha_avoids_S1 : AvoidsDigraphInf (maskToDigraph S1_mask) W_alpha := by sorry
-theorem W_alpha_avoids_G2 : AvoidsDigraphInf (maskToDigraph G2_mask) W_alpha := by sorry
-theorem W_alpha_avoids_G3 : AvoidsDigraphInf (maskToDigraph G3_mask) W_alpha := by sorry
-theorem W_alpha_avoids_G4 : AvoidsDigraphInf (maskToDigraph G4_mask) W_alpha := by sorry
-theorem W_alpha_avoids_G6 : AvoidsDigraphInf (maskToDigraph G6_mask) W_alpha := by sorry
-theorem W_beta_avoids_G4 : AvoidsDigraphInf (maskToDigraph G4_mask) W_beta := by sorry
-theorem W_beta_avoids_G5 : AvoidsDigraphInf (maskToDigraph G5_mask) W_beta := by sorry
-theorem W_beta_avoids_G6 : AvoidsDigraphInf (maskToDigraph G6_mask) W_beta := by sorry
-theorem W_gamma_avoids_S1 : AvoidsDigraphInf (maskToDigraph S1_mask) W_gamma := by sorry
-theorem W_gamma_avoids_G6 : AvoidsDigraphInf (maskToDigraph G6_mask) W_gamma := by sorry
-theorem W_gamma_avoids_S10 : AvoidsDigraphInf (maskToDigraph S10_mask) W_gamma := by sorry
-theorem W_sigma_avoids_S1 : AvoidsDigraphInf S1_graph W_sigma := by sorry
-theorem W_sigma_avoids_S10 : AvoidsDigraphInf (maskToDigraph S10_mask) W_sigma := by sorry
+    (AvoidsDigraphInf S1_graph W_sigma ∧ AvoidsDigraphInf S10_graph W_sigma) := by
+  sorry
+
+/-- Joint avoidance: no binary word avoids all 7 minimal classes, the exact pair compatibility
+graph, the 3-word cover by `W_alpha, W_beta, W_gamma`, and no 2 words suffice. -/
 theorem prop_joint_avoidance_uncond :
     (∀ W : ℕ → Bool, ∃ i : Fin 7, OccursDigraphInf (min7Graph i) W) ∧
     (∀ i j : Fin 7, min7PairCompatible i j ↔
@@ -525,46 +432,7 @@ theorem prop_joint_avoidance_uncond :
       AvoidsDigraphInf (min7Graph i) W_beta ∨
       AvoidsDigraphInf (min7Graph i) W_gamma) ∧
     (∀ W₁ W₂ : ℕ → Bool, ¬ ∀ i : Fin 7,
-      AvoidsDigraphInf (min7Graph i) W₁ ∨ AvoidsDigraphInf (min7Graph i) W₂) := by sorry
-theorem joint7_unavoidable :
-    ∀ W : ℕ → Bool, ∃ i : Fin 7, OccursDigraphInf (min7Graph i) W := by sorry
-theorem min7PairCompatible_iff (i j : Fin 7) :
-    min7PairCompatible i j ↔
-      ¬ ((i = 0 ∧ j = 4) ∨ (i = 4 ∧ j = 0) ∨
-         (i = 1 ∧ j = 4) ∨ (i = 4 ∧ j = 1) ∨
-         (i = 2 ∧ j = 4) ∨ (i = 4 ∧ j = 2) ∨
-         (i = 4 ∧ j = 6) ∨ (i = 6 ∧ j = 4) ∨
-         (i = 2 ∧ j = 6) ∨ (i = 6 ∧ j = 2) ∨
-         (i = 3 ∧ j = 6) ∨ (i = 6 ∧ j = 3) ∨
-         (i = 1 ∧ j = 6) ∨ (i = 6 ∧ j = 1)) := by sorry
-theorem W_alpha_beta_gamma_cover_min7 :
-    ∀ i : Fin 7,
-      AvoidsDigraphInf (min7Graph i) W_alpha ∨
-      AvoidsDigraphInf (min7Graph i) W_beta ∨
-      AvoidsDigraphInf (min7Graph i) W_gamma := by sorry
-theorem three_words_cover_min7 :
-    ∃ W₁ W₂ W₃ : ℕ → Bool, ∀ i : Fin 7,
-      AvoidsDigraphInf (min7Graph i) W₁ ∨
-      AvoidsDigraphInf (min7Graph i) W₂ ∨
-      AvoidsDigraphInf (min7Graph i) W₃ := by sorry
-theorem no_two_words_cover_min7 :
-    ∀ W₁ W₂ : ℕ → Bool, ¬ ∀ i : Fin 7,
-      AvoidsDigraphInf (min7Graph i) W₁ ∨ AvoidsDigraphInf (min7Graph i) W₂ := by sorry
-theorem min_avoidable_fragments_eq_9 :
-    (∃ m : Mask4, arcCount m.val = 9 ∧ Avoidable2 (maskToDigraph m)) ∧
-    (∀ m : Mask4, arcCount m.val ≤ 8 → ¬ Avoidable2 (maskToDigraph m)) := by sorry
-theorem nar_coding_complete :
-    IsSuffixCode fNar ∧ Function.Injective (applyMorph fNar) ∧
-    IsSuffixCode alpha ∧ Function.Injective (applyMorph alpha) ∧
-    IsPrefixCode gamma ∧ Function.Injective (applyMorph gamma) ∧
-    (∀ u v : List (Fin 3), ValidNar u → ValidNar v →
-      applyMorph beta u = applyMorph beta v → u = v) := by sorry
-theorem sigma_bifix_coding :
-    IsPrefixCode fSigma ∧ IsSuffixCode fSigma ∧ Function.Injective (applyMorph fSigma) := by sorry
-theorem min7_antichain : ∀ i j : Fin 7, i ≠ j → ¬ embedsMask (min7Masks i) (min7Masks j) := by sorry
-theorem max5_antichain : ∀ i j : Fin 5, i ≠ j → ¬ embedsMask (max5Masks i) (max5Masks j) := by sorry
-theorem no_min7_embeds_max5 : ∀ (i : Fin 7) (j : Fin 5), ¬ embedsMask (min7Masks i) (max5Masks j) := by sorry
-theorem G2_embeds_G7 : Nonempty (DigraphEmb G2_graph G7_graph) := by sorry
-theorem G3_embeds_G8 : Nonempty (DigraphEmb G3_graph G8_graph) := by sorry
+      AvoidsDigraphInf (min7Graph i) W₁ ∨ AvoidsDigraphInf (min7Graph i) W₂) := by
+  sorry
 
-end XYXAvoid
+end XYXAvoid.Challenge

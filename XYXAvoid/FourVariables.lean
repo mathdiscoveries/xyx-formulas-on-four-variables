@@ -16,8 +16,8 @@ Assembles 1-to-1 headline alignment bundles for all 8/8 proved main results of
 `xyx-formulas-on-four-variables` unconditionally inside the pure Lean 4 kernel
 (`0 sorry`, `0 native_decide`, standard 3 axioms only; excluding the open Conjecture on `F_{G_3}`):
 
-1. `r16_1_1_classification_uncond`: complete 4-variable classification iff embedding of `min7Graph`.
-2. `r10_2_1_le8_unavoidable_uncond`: all loopless 4-vertex digraphs with `≤ 8` arcs are unavoidable.
+1. `four_var_classification_uncond`: complete 4-variable classification iff embedding of `min7Graph`.
+2. `four_var_le8_unavoidable_uncond`: all loopless 4-vertex digraphs with `≤ 8` arcs are unavoidable.
 3. `lem_mask_dichotomy_complete`: exclusive dichotomy into above `min7` or below `max5`.
 4. `lem_card_classes_complete`: exact `217` non-empty / `218` total `S_4` classes.
 5. `lem_card_avoidable_complete`: exact `12` avoidable, `205` unavoidable, and `6` nine-arc

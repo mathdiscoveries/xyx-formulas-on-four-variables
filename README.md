@@ -1,9 +1,39 @@
-# Complete Classification of 2-Avoidable Four-Variable xyx-Formulas (Lean 4 Formalization)
+# Complete Classification of 2-Avoidable Four-Variable $xyx$-Formulas
 
-Pure-kernel Lean 4 (`v4.35.0`) + Mathlib formalization classifying unconditionally all 217 non-empty isomorphism classes of loopless 4-variable xyx-formulas over the binary alphabet, resolving the four-variable fewer-fragments problem in Section 7 of Ochem and Rosenfeld (2021):
+Pure-kernel Lean 4 (`v4.35.0`) + Mathlib formalization of **all 8 of 8 main results** of the companion paper (**6 of 6** abstract claims; **8** theorems compared in `Challenge.lean` / `Solution.lean`; **635** declarations checked by `XYXAvoid/Verify.lean`; `0 sorry`, `0 native_decide`, standard axioms `propext`, `Classical.choice`, and `Quot.sound` only). Conjecture 9 of the paper (rigidity for $F_{G_3}$) is open and is not counted.
 
-- **Complete classification (`r16_1_1_classification_uncond`):** A loopless 4-vertex digraph $G$ defines a 2-avoidable xyx-formula if and only if at least one of 7 minimal digraphs $S_1, G_2, G_3, G_4, G_5, G_6, S_{10}$ (6 with 9 arcs, 1 with 10 arcs) embeds into $G$ as a subgraph, partitioning the 217 non-empty classes into exactly 12 2-avoidable and 205 unavoidable classes (all 197 classes with at most 8 arcs unavoidable; exact minimum 9 fragments).
-- **Boundary & joint avoidance (`prop_boundary_certs_uncond`, `prop_joint_avoidance_uncond`):** Three binary images $\alpha(\mathrm{nar})$, $\beta(\mathrm{nar})$, $\gamma(\mathrm{nar})$ of Narayana's word cover all 7 minimal classes via a shared pure-kernel descent library; all 5 maximal unavoidable digraphs $M_1, \dots, M_5$ and all 7 incompatible minimal pairs are refuted via reflected two-sided factor-learning DAGs, establishing the exact 14/7 pairwise compatibility graph and sharp 3-word cover minimum.
-- **Coverage:** 8 of 8 proved main results (100%), 6 of 6 proved abstract claims (100%), 1 of 1 headline result (100%), excluding the explicitly open polynomial-growth/rigidity conjecture for $F_{G_3}$ (627 audited public theorems, 55 compared theorems, zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
-- **Status:** Unrefereed. Generated and checked by AI systems.
-- **Companion page & working paper:** https://mathdiscoveries.org/results/xyx-formulas-on-four-variables
+- **Companion result page and preprint:** https://mathdiscoveries.org/results/xyx-formulas-on-four-variables
+- **Author:** Tyler B. Hughes. AI systems generated and checked this work.
+- **Review status:** Unrefereed. No human mathematician has yet refereed the proof.
+
+## The problem
+
+An $xyx$-formula of a loopless digraph $G$ assigns the fragment $XYX$ to each arc $X \to Y$. It is 2-avoidable when some infinite binary word contains no occurrence of it, that is, no assignment of non-empty binary words to the variables places every fragment as a factor. Ochem and Rosenfeld (2021) proved the complete 12-arc digraph on 4 vertices 2-avoidable and asked whether some $xyx$-formula on 4 variables with fewer fragments is 2-avoidable.
+
+## Compared theorems (`Challenge.lean` / `Solution.lean`)
+
+1. **Theorem 1** (`four_var_classification_uncond`): a loopless 4-vertex digraph is 2-avoidable if and only if one of the 7 minimal digraphs $S_1, G_2, G_3, G_4, G_5, G_6, S_{10}$ embeds into it.
+2. **Corollary 2** (`four_var_le8_unavoidable_uncond`): no loopless 4-vertex digraph with at most 8 arcs is 2-avoidable.
+3. **Proposition 3** (`lem_mask_dichotomy_complete`): every 12-bit mask lies above one of the 7 minimal digraphs or below one of the 5 maximal digraphs $M_1, \dots, M_5$, and never both.
+4. **Lemma 4** (`lem_card_classes_complete`): 217 non-empty and 218 total isomorphism classes.
+5. **Lemma 5** (`lem_card_avoidable_complete`): 12 classes are 2-avoidable (6 of them with 9 arcs) and 205 are not.
+6. **Lemma 6** (`freeze_or_desub_soundness`): soundness of the two-move lexicographic descent used to certify avoidance.
+7. **Proposition 7** (`prop_boundary_certs_uncond`): $M_1, \dots, M_5$ are not 2-avoidable; the three Narayana images $\alpha(\mathrm{nar})$, $\beta(\mathrm{nar})$, $\gamma(\mathrm{nar})$ avoid their 11 assigned minimal digraphs, and the fixed point of $0 \mapsto 001011$, $1 \mapsto 0011001$ avoids $S_1$ and $S_{10}$.
+8. **Proposition 8** (`prop_joint_avoidance_uncond`): no binary word avoids all 7 minimal classes, exactly 7 of the 21 pairs are jointly unavoidable, and 3 binary words are necessary and sufficient to cover all 7 classes.
+
+`Challenge.lean` is self-contained over Mathlib alone (zero imports from `XYXAvoid`), and `XYXAvoid/ChallengeBridge.lean` (re-exported by `Solution.lean`) bridges every compared theorem verbatim from `XYXAvoid.FourVariables`.
+
+## Building and verifying locally
+
+```sh
+lake build Challenge Solution XYXAvoid.Verify
+lake env lean XYXAvoid/Verify.lean
+```
+
+All 635 declarations in `XYXAvoid/Verify.lean` depend only on subsets of `[propext, Classical.choice, Quot.sound]`.
+
+## Prior work
+
+- **Pascal Ochem and Matthieu Rosenfeld**, *"Avoidability of palindrome patterns"*, Electronic Journal of Combinatorics 28(1) (2021), #P1.4 (`https://doi.org/10.37236/9593`, arXiv:2005.05505): introduces $xyx$-formulas and their digraphs (Section 5), proves the complete 12-arc digraph on 4 vertices 2-avoidable (Theorem 23), and asks for fewer fragments (Section 7).
+
+Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.

@@ -7,7 +7,6 @@ module
 
 public import XYXAvoid.MaxLeanSigmaBase
 
-import XYXAvoid.MaxLeanSigmaS1Tbl
 import Mathlib.Tactic
 
 /-!

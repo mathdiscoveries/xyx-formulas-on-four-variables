@@ -29,16 +29,16 @@ every hypothesis of the 4-variable `xyx`-formula classification unconditionally
 
 1. **Five Maximal Unavoidable Digraphs (`five_maximal_unavoidable`)**:
    - `M1_not_avoidable2` .. `M5_not_avoidable2` via prefix-tree refutations.
-   - Plugged into `r10_2_1_le8_unavoidable` to obtain unconditional
-     `r10_2_1_le8_unavoidable_uncond` ("Eight do not").
+   - Plugged into `four_var_le8_unavoidable` to obtain unconditional
+     `four_var_le8_unavoidable_uncond` ("Eight do not").
 2. **Minimum Fragments = 9 (`min_avoidable_fragments_eq_9`)**:
    - `W_sigma_avoids_S1` (plus `W_alpha_avoids_S1`, `W_gamma_avoids_S1`, `W_sigma_avoids_S10`)
-     gives `S1_avoidable2` ("Nine suffice") alongside `r10_2_1_le8_unavoidable_uncond`.
+     gives `S1_avoidable2` ("Nine suffice") alongside `four_var_le8_unavoidable_uncond`.
 3. **Seven Minimal 2-Avoidable Digraphs (`seven_minimal_2avoidable`)**:
    - All 11 Narayana certificates (`W_alpha` avoids `{S1,G2,G3,G4,G6}`, `W_beta` avoids `{G4,G5,G6}`,
      `W_gamma` avoids `{S1,G6,S10}`) via the shared pure-kernel Narayana descent library.
-   - Plugged with `five_maximal_unavoidable` into `r16_1_1_classification` to obtain the
-     unconditional classification `r16_1_1_classification_uncond` and exact `12 / 205` partition
+   - Plugged with `five_maximal_unavoidable` into `four_var_classification` to obtain the
+     unconditional classification `four_var_classification_uncond` and exact `12 / 205` partition
      of the `217` non-empty `S_4` isomorphism classes (`card_avoidable2_classes_4`,
      `card_unavoidable2_classes_4`, `card_avoidable2_9_arcs_4`).
 4. **Joint Avoidance & Complete Compatibility Graph**:
@@ -91,17 +91,17 @@ theorem seven_minimal_2avoidable : ∀ i : Fin 7, Avoidable2 (min7Graph i) := by
   · exact G6_avoidable2
   · exact S10_avoidable2
 
-/-- **Unconditional R16-1-1 Complete 4-Variable Classification Theorem**:
+/-- **Unconditional Complete 4-Variable Classification Theorem**:
 a loopless 4-vertex digraph `G` is 2-avoidable if and only if at least one of the 7 minimal
 digraphs `S1, G2, G3, G4, G5, G6, S10` embeds into `G`. -/
-theorem r16_1_1_classification_uncond (G : LooplessDigraph (Fin 4)) :
+theorem four_var_classification_uncond (G : LooplessDigraph (Fin 4)) :
     Avoidable2 G ↔ ∃ i : Fin 7, Nonempty (DigraphEmb (min7Graph i) G) :=
-  r16_1_1_classification seven_minimal_2avoidable five_maximal_unavoidable G
+  four_var_classification seven_minimal_2avoidable five_maximal_unavoidable G
 
 /-- Mask-level characterization: `maskToDigraph m` is 2-avoidable iff `m` lies above `min7`. -/
 theorem avoidable2_mask_iff (m : Mask4) :
     Avoidable2 (maskToDigraph m) ↔ isAboveMin7 m := by
-  rw [r16_1_1_classification_uncond]
+  rw [four_var_classification_uncond]
   constructor
   · rintro ⟨i, hi⟩
     exact ⟨i, (embedsMask_iff_nonempty_emb (min7Masks i) m).mpr hi⟩

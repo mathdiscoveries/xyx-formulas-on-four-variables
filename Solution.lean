@@ -5,4 +5,13 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import XYXAvoid.FourVariables
+public import XYXAvoid.ChallengeBridge
+
+/-!
+# Two-Avoidable xyx-Formulas on Four Variables: Proved Solution
+
+Re-exports all 8 compared theorems of `Challenge.lean` from
+`XYXAvoid.ChallengeBridge` backed by the pure-kernel `XYXAvoid` library
+(zero `sorry`, zero `native_decide`, standard axioms `propext`,
+`Classical.choice`, and `Quot.sound` only).
+-/

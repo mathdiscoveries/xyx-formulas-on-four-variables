@@ -8,7 +8,6 @@ module
 public import XYXAvoid.MaxLeanNarL0
 public import XYXAvoid.MaxLeanNarLib
 
-import XYXAvoid.MaxLeanNarBetaG4
 import Mathlib.Tactic
 
 /-!

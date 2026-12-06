@@ -1,0 +1,22 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "d9954b6e43a27242997a6f8e0302b01c7c6b68bcdda6994df08b2b521500c969",
+      "source_lines": 37,
+      "reader_sha256": "9fd8f2def09b630206c2af0ccbc0504b85837798a687a8481b9359854245828b",
+      "reader_lines": 39,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "XYXAvoid/receipt.json",
+      "source_sha256": "39d418095ec327c9c0e94e01c15a3c64a6d85014dbed4bacfbb44d0eaeebe88f",
+      "source_lines": 7385,
+      "reader_sha256": "655f99287f88e79f2047ca94c6802ced1e50d358f0d93214cc46f2de17b2a547",
+      "reader_lines": 7371,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

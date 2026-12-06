@@ -5,4 +5,10 @@ Authors: Tyler B. Hughes
 -/
 module
 
+public import XYXAvoid.Basic
+public import XYXAvoid.Morphisms
+public import XYXAvoid.Census
+public import XYXAvoid.Descent
+public import XYXAvoid.Tournaments
 public import XYXAvoid.FourVariables
+public import XYXAvoid.ChallengeBridge
