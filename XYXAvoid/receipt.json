@@ -35,7 +35,23 @@
       ]
     }
   ],
-  "fidelity": null,
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 8,
+    "exact_lean_claims": 8,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 8,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1986,7 +2002,24 @@
       "XYXAvoid.Challenge.prop_boundary_certs_uncond": "True",
       "XYXAvoid.Challenge.prop_joint_avoidance_uncond": "True"
     },
-    "witnesses": {},
+    "witnesses": {
+      "XYXAvoid.Challenge.four_var_classification_uncond": [
+        "XYXAvoidSanity.four_var_classification_uncond_nonvacuous"
+      ],
+      "XYXAvoid.Challenge.four_var_le8_unavoidable_uncond": [
+        "XYXAvoidSanity.four_var_le8_unavoidable_uncond_nonvacuous"
+      ],
+      "XYXAvoid.Challenge.freeze_or_desub_soundness": [
+        "XYXAvoidSanity.freeze_or_desub_soundness_nonvacuous"
+      ],
+      "XYXAvoid.Challenge.lem_card_avoidable_complete": [],
+      "XYXAvoid.Challenge.lem_card_classes_complete": [],
+      "XYXAvoid.Challenge.lem_mask_dichotomy_complete": [
+        "XYXAvoidSanity.lem_mask_dichotomy_complete_nonvacuous"
+      ],
+      "XYXAvoid.Challenge.prop_boundary_certs_uncond": [],
+      "XYXAvoid.Challenge.prop_joint_avoidance_uncond": []
+    },
     "surface": [
       "XYXAvoid.Challenge.min7Graph",
       "XYXAvoid.Challenge.min7Masks",
@@ -2082,14 +2115,1555 @@
       }
     ],
     "orphan_instances": [],
-    "sanity_theorems": []
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.packBits"
+        ],
+        "name": "XYXAvoidSanity.packBits_neg",
+        "statement": "(XYXAvoid.Challenge.packBits fun (x : Fin 12) => true) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.min7Masks",
+          "XYXAvoid.Challenge.S1_mask"
+        ],
+        "name": "XYXAvoidSanity.min7Masks_pos",
+        "statement": "XYXAvoid.Challenge.min7Masks 0 = XYXAvoid.Challenge.S1_mask"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.G6_mask"
+        ],
+        "name": "XYXAvoidSanity.G6_mask_neg",
+        "statement": "XYXAvoid.Challenge.G6_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.min7PairCompatible"
+        ],
+        "name": "XYXAvoidSanity.min7PairCompatible_pos",
+        "statement": "XYXAvoid.Challenge.min7PairCompatible 0 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.arcCount"
+        ],
+        "name": "XYXAvoidSanity.four_var_le8_unavoidable_uncond_nonvacuous",
+        "statement": "∃ (m : XYXAvoid.Challenge.Mask4) (_ : XYXAvoid.Challenge.arcCount ↑m ≤ 8), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.packBits"
+        ],
+        "name": "XYXAvoidSanity.packBits_pos",
+        "statement": "(XYXAvoid.Challenge.packBits fun (x : Fin 12) => false) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.avoidableClasses4"
+        ],
+        "name": "XYXAvoidSanity.avoidableClasses4_pos",
+        "statement": "XYXAvoid.Challenge.avoidableClasses4.card = 12"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.W_beta"
+        ],
+        "name": "XYXAvoidSanity.W_beta_neg",
+        "statement": "XYXAvoid.Challenge.W_beta 0 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.beta"
+        ],
+        "name": "XYXAvoidSanity.beta_pos",
+        "statement": "XYXAvoid.Challenge.beta 0 = [false, true]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.DigraphEmb",
+          "XYXAvoid.Challenge.S1_graph",
+          "XYXAvoid.Challenge.maskToDigraph",
+          "XYXAvoid.Challenge.Mask4"
+        ],
+        "name": "XYXAvoidSanity.digraphEmb_neg",
+        "statement": "¬Nonempty (XYXAvoid.Challenge.DigraphEmb XYXAvoid.Challenge.S1_graph (XYXAvoid.Challenge.maskToDigraph 0))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.prefixOf"
+        ],
+        "name": "XYXAvoidSanity.prefixOf_neg",
+        "statement": "XYXAvoid.Challenge.prefixOf (fun (x : ℕ) => false) 2 ≠ [true]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.canon4Val",
+          "XYXAvoid.Challenge.Mask4"
+        ],
+        "name": "XYXAvoidSanity.canon4Val_pos",
+        "statement": "XYXAvoid.Challenge.canon4Val 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.G2_graph"
+        ],
+        "name": "XYXAvoidSanity.G2_graph_neg",
+        "statement": "¬XYXAvoid.Challenge.G2_graph.adj 0 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.pow2"
+        ],
+        "name": "XYXAvoidSanity.pow2_pos",
+        "statement": "XYXAvoid.Challenge.pow2 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.arcOfIdx"
+        ],
+        "name": "XYXAvoidSanity.arcOfIdx_neg",
+        "statement": "XYXAvoid.Challenge.arcOfIdx 0 ≠ (1, 0)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.nar"
+        ],
+        "name": "XYXAvoidSanity.nar_neg",
+        "statement": "XYXAvoid.Challenge.nar 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.max5Masks",
+          "XYXAvoid.Challenge.M1_mask"
+        ],
+        "name": "XYXAvoidSanity.max5Masks_pos",
+        "statement": "XYXAvoid.Challenge.max5Masks 0 = XYXAvoid.Challenge.M1_mask"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.G6_graph"
+        ],
+        "name": "XYXAvoidSanity.G6_graph_neg",
+        "statement": "¬XYXAvoid.Challenge.G6_graph.adj 0 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph"
+        ],
+        "name": "XYXAvoidSanity.four_var_classification_uncond_nonvacuous",
+        "statement": "∃ (_G : XYXAvoid.Challenge.LooplessDigraph (Fin 4)), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.arcOfIdx"
+        ],
+        "name": "XYXAvoidSanity.arcOfIdx_pos",
+        "statement": "XYXAvoid.Challenge.arcOfIdx 0 = (0, 1)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.applyMorph",
+          "XYXAvoid.Challenge.fNar"
+        ],
+        "name": "XYXAvoidSanity.applyMorph_neg",
+        "statement": "XYXAvoid.Challenge.applyMorph XYXAvoid.Challenge.fNar [0] ≠ [0]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.fSigma"
+        ],
+        "name": "XYXAvoidSanity.fSigma_neg",
+        "statement": "XYXAvoid.Challenge.fSigma false ≠ [true]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.unavoidableClasses4"
+        ],
+        "name": "XYXAvoidSanity.unavoidableClasses4_neg",
+        "statement": "XYXAvoid.Challenge.unavoidableClasses4.card ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.OccursDigraphInf",
+          "XYXAvoid.Challenge.maskToDigraph",
+          "XYXAvoid.Challenge.Mask4"
+        ],
+        "name": "XYXAvoidSanity.occursDigraphInf_pos",
+        "statement": "XYXAvoid.Challenge.OccursDigraphInf (XYXAvoid.Challenge.maskToDigraph 0) fun (x : ℕ) => false"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.alpha"
+        ],
+        "name": "XYXAvoidSanity.alpha_pos",
+        "statement": "XYXAvoid.Challenge.alpha 0 = [false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.DigraphEmb",
+          "XYXAvoid.Challenge.S1_graph"
+        ],
+        "name": "XYXAvoidSanity.digraphEmb_pos",
+        "statement": "Nonempty (XYXAvoid.Challenge.DigraphEmb XYXAvoid.Challenge.S1_graph XYXAvoid.Challenge.S1_graph)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.mkPerm4"
+        ],
+        "name": "XYXAvoidSanity.mkPerm4_pos",
+        "statement": "XYXAvoid.Challenge.mkPerm4 0 1 2 3 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.W_sigma"
+        ],
+        "name": "XYXAvoidSanity.W_sigma_pos",
+        "statement": "XYXAvoid.Challenge.W_sigma 0 = false"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.permMaskNat"
+        ],
+        "name": "XYXAvoidSanity.permMaskNat_pos",
+        "statement": "XYXAvoid.Challenge.permMaskNat 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.S1_mask"
+        ],
+        "name": "XYXAvoidSanity.S1_mask_neg",
+        "statement": "XYXAvoid.Challenge.S1_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.canon4"
+        ],
+        "name": "XYXAvoidSanity.canon4_pos",
+        "statement": "XYXAvoid.Challenge.canon4 0 = 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.prefixOf"
+        ],
+        "name": "XYXAvoidSanity.prefixOf_pos",
+        "statement": "XYXAvoid.Challenge.prefixOf (fun (x : ℕ) => false) 2 = [false, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.arcCount"
+        ],
+        "name": "XYXAvoidSanity.arcCount_neg",
+        "statement": "XYXAvoid.Challenge.arcCount 511 ≠ 8"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.fNar"
+        ],
+        "name": "XYXAvoidSanity.fNar_pos",
+        "statement": "XYXAvoid.Challenge.fNar 0 = [0, 1]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.W_beta"
+        ],
+        "name": "XYXAvoidSanity.W_beta_pos",
+        "statement": "XYXAvoid.Challenge.W_beta 0 = false"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.alpha"
+        ],
+        "name": "XYXAvoidSanity.alpha_neg",
+        "statement": "XYXAvoid.Challenge.alpha 0 ≠ [true]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.pow2"
+        ],
+        "name": "XYXAvoidSanity.pow2_neg",
+        "statement": "XYXAvoid.Challenge.pow2 0 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.iterMorph",
+          "XYXAvoid.Challenge.fNar"
+        ],
+        "name": "XYXAvoidSanity.iterMorph_pos",
+        "statement": "XYXAvoid.Challenge.iterMorph XYXAvoid.Challenge.fNar 1 [0] = [0, 1]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.S1_graph",
+          "XYXAvoid.Challenge.G2_graph",
+          "XYXAvoid.Challenge.G3_graph",
+          "XYXAvoid.Challenge.G4_graph",
+          "XYXAvoid.Challenge.G5_graph",
+          "XYXAvoid.Challenge.G6_graph",
+          "XYXAvoid.Challenge.S10_graph"
+        ],
+        "name": "XYXAvoidSanity.graphs_pos",
+        "statement": "XYXAvoid.Challenge.S1_graph.adj 0 1 ∧ XYXAvoid.Challenge.G2_graph.adj 0 1 ∧ XYXAvoid.Challenge.G3_graph.adj 0 1 ∧ XYXAvoid.Challenge.G4_graph.adj 0 1 ∧ XYXAvoid.Challenge.G5_graph.adj 0 1 ∧ XYXAvoid.Challenge.G6_graph.adj 0 1 ∧ XYXAvoid.Challenge.S10_graph.adj 0 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.min7Graph"
+        ],
+        "name": "XYXAvoidSanity.min7Graph_pos",
+        "statement": "(XYXAvoid.Challenge.min7Graph 0).adj 0 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.OccursDigraphInf",
+          "XYXAvoid.Challenge.S1_graph",
+          "XYXAvoid.Challenge.W_alpha"
+        ],
+        "name": "XYXAvoidSanity.occursDigraphInf_neg",
+        "statement": "¬XYXAvoid.Challenge.OccursDigraphInf XYXAvoid.Challenge.S1_graph XYXAvoid.Challenge.W_alpha"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.IsFactorInf"
+        ],
+        "name": "XYXAvoidSanity.isFactorInf_neg",
+        "statement": "¬XYXAvoid.Challenge.IsFactorInf [true] fun (x : ℕ) => false"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.perm4InvIdx"
+        ],
+        "name": "XYXAvoidSanity.perm4InvIdx_pos",
+        "statement": "XYXAvoid.Challenge.perm4InvIdx 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.perm4InvIdx"
+        ],
+        "name": "XYXAvoidSanity.perm4InvIdx_neg",
+        "statement": "XYXAvoid.Challenge.perm4InvIdx 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.S1_graph"
+        ],
+        "name": "XYXAvoidSanity.looplessDigraph_neg",
+        "statement": "¬XYXAvoid.Challenge.S1_graph.adj 0 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.idxOfArc"
+        ],
+        "name": "XYXAvoidSanity.idxOfArc_neg",
+        "statement": "XYXAvoid.Challenge.idxOfArc 1 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.permArc"
+        ],
+        "name": "XYXAvoidSanity.permArc_neg",
+        "statement": "XYXAvoid.Challenge.permArc 1 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.min7Masks",
+          "XYXAvoid.Challenge.G2_mask"
+        ],
+        "name": "XYXAvoidSanity.min7Masks_neg",
+        "statement": "XYXAvoid.Challenge.min7Masks 0 ≠ XYXAvoid.Challenge.G2_mask"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph",
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.IsFactorInf",
+          "XYXAvoid.Challenge.occMeasure"
+        ],
+        "name": "XYXAvoidSanity.freeze_or_desub_soundness_nonvacuous",
+        "statement": "∃ (V : Type u_1) (α : Type u_2) (State : Type u_3) (x : Fintype V) (G : XYXAvoid.Challenge.LooplessDigraph V) (W : ℕ → α) (freeVars : State → ℕ) (Sat : State → ℕ → Prop) (Cert : Set State) (s₀ : State) (_ : s₀ ∈ Cert) (_ : ∀ (h : V → List α), (∀ (v : V), h v ≠ []) → (∀ (u v : V), G.adj u v → XYXAvoid.Challenge.IsFactorInf (h u ++ h v ++ h u) W) → Sat s₀ (XYXAvoid.Challenge.occMeasure h)) (_ : ∀ s ∈ Cert, ∀ (μ : ℕ), Sat s μ → (∃ s' ∈ Cert, freeVars s' < freeVars s ∧ ∃ (μ' : ℕ), Sat s' μ') ∨ ∃ s' ∈ Cert, freeVars s' = freeVars s ∧ ∃ μ' < μ, Sat s' μ'), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.W_alpha"
+        ],
+        "name": "XYXAvoidSanity.W_alpha_pos",
+        "statement": "XYXAvoid.Challenge.W_alpha 0 = false"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.W_gamma"
+        ],
+        "name": "XYXAvoidSanity.W_gamma_neg",
+        "statement": "XYXAvoid.Challenge.W_gamma 0 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.S1_graph"
+        ],
+        "name": "XYXAvoidSanity.S1_graph_neg",
+        "statement": "¬XYXAvoid.Challenge.S1_graph.adj 0 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.isBelowMax5",
+          "XYXAvoid.Challenge.M1_mask"
+        ],
+        "name": "XYXAvoidSanity.isBelowMax5_pos",
+        "statement": "XYXAvoid.Challenge.isBelowMax5 XYXAvoid.Challenge.M1_mask"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.allClasses4"
+        ],
+        "name": "XYXAvoidSanity.allClasses4_neg",
+        "statement": "XYXAvoid.Challenge.allClasses4.card ≠ 217"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.S10_mask"
+        ],
+        "name": "XYXAvoidSanity.S10_mask_neg",
+        "statement": "XYXAvoid.Challenge.S10_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.AvoidsDigraphInf",
+          "XYXAvoid.Challenge.maskToDigraph",
+          "XYXAvoid.Challenge.Mask4"
+        ],
+        "name": "XYXAvoidSanity.avoidsDigraphInf_neg",
+        "statement": "¬XYXAvoid.Challenge.AvoidsDigraphInf (XYXAvoid.Challenge.maskToDigraph 0) fun (x : ℕ) => false"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.gamma"
+        ],
+        "name": "XYXAvoidSanity.gamma_neg",
+        "statement": "XYXAvoid.Challenge.gamma 0 ≠ [true]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.permArc"
+        ],
+        "name": "XYXAvoidSanity.permArc_pos",
+        "statement": "XYXAvoid.Challenge.permArc 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.beta"
+        ],
+        "name": "XYXAvoidSanity.beta_neg",
+        "statement": "XYXAvoid.Challenge.beta 0 ≠ [false]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.G5_mask"
+        ],
+        "name": "XYXAvoidSanity.G5_mask_neg",
+        "statement": "XYXAvoid.Challenge.G5_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.perm4Fun"
+        ],
+        "name": "XYXAvoidSanity.perm4Fun_neg",
+        "statement": "XYXAvoid.Challenge.perm4Fun 6 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.perm4Fun"
+        ],
+        "name": "XYXAvoidSanity.perm4Fun_pos",
+        "statement": "XYXAvoid.Challenge.perm4Fun 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.canon4"
+        ],
+        "name": "XYXAvoidSanity.canon4_neg",
+        "statement": "XYXAvoid.Challenge.canon4 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.nonemptyClasses4"
+        ],
+        "name": "XYXAvoidSanity.nonemptyClasses4_pos",
+        "statement": "XYXAvoid.Challenge.nonemptyClasses4.card = 217"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.permMaskNat"
+        ],
+        "name": "XYXAvoidSanity.permMaskNat_neg",
+        "statement": "XYXAvoid.Challenge.permMaskNat 0 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.max5Graph"
+        ],
+        "name": "XYXAvoidSanity.max5Graph_neg",
+        "statement": "¬(XYXAvoid.Challenge.max5Graph 0).adj 0 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4"
+        ],
+        "name": "XYXAvoidSanity.lem_mask_dichotomy_complete_nonvacuous",
+        "statement": "∃ (_m : XYXAvoid.Challenge.Mask4), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.G5_graph"
+        ],
+        "name": "XYXAvoidSanity.G5_graph_neg",
+        "statement": "¬XYXAvoid.Challenge.G5_graph.adj 0 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.isAboveMin7",
+          "XYXAvoid.Challenge.Mask4"
+        ],
+        "name": "XYXAvoidSanity.isAboveMin7_neg",
+        "statement": "¬XYXAvoid.Challenge.isAboveMin7 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.hasBit",
+          "XYXAvoid.Challenge.pow2"
+        ],
+        "name": "XYXAvoid.Challenge.hasBit.eq_1",
+        "statement": "∀ (m : ℕ) (i : Fin 12), XYXAvoid.Challenge.hasBit m i = (m / XYXAvoid.Challenge.pow2 i % 2 == 1)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.hasBit"
+        ],
+        "name": "XYXAvoidSanity.hasBit_pos",
+        "statement": "XYXAvoid.Challenge.hasBit 1 0 = true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.S1_graph"
+        ],
+        "name": "XYXAvoidSanity.looplessDigraph_pos",
+        "statement": "XYXAvoid.Challenge.S1_graph.adj 0 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.maskToDigraph",
+          "XYXAvoid.Challenge.Mask4"
+        ],
+        "name": "XYXAvoidSanity.maskToDigraph_pos",
+        "statement": "(XYXAvoid.Challenge.maskToDigraph 1).adj 0 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.max5Masks",
+          "XYXAvoid.Challenge.M2_mask"
+        ],
+        "name": "XYXAvoidSanity.max5Masks_neg",
+        "statement": "XYXAvoid.Challenge.max5Masks 0 ≠ XYXAvoid.Challenge.M2_mask"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.hasBit"
+        ],
+        "name": "XYXAvoidSanity.hasBit_neg",
+        "statement": "XYXAvoid.Challenge.hasBit 0 0 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.M3_mask"
+        ],
+        "name": "XYXAvoidSanity.M3_mask_neg",
+        "statement": "XYXAvoid.Challenge.M3_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.unavoidableClasses4"
+        ],
+        "name": "XYXAvoidSanity.unavoidableClasses4_pos",
+        "statement": "XYXAvoid.Challenge.unavoidableClasses4.card = 205"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.iterMorph",
+          "XYXAvoid.Challenge.fNar"
+        ],
+        "name": "XYXAvoidSanity.iterMorph_neg",
+        "statement": "XYXAvoid.Challenge.iterMorph XYXAvoid.Challenge.fNar 1 [0] ≠ [0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.occMeasure"
+        ],
+        "name": "XYXAvoidSanity.occMeasure_pos",
+        "statement": "(XYXAvoid.Challenge.occMeasure fun (x : Fin 2) => [false]) = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.allClasses4"
+        ],
+        "name": "XYXAvoidSanity.allClasses4_pos",
+        "statement": "XYXAvoid.Challenge.allClasses4.card = 218"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.IsFactorInf"
+        ],
+        "name": "XYXAvoidSanity.isFactorInf_pos",
+        "statement": "XYXAvoid.Challenge.IsFactorInf [false] fun (x : ℕ) => false"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.isBelowMax5",
+          "XYXAvoid.Challenge.S1_mask"
+        ],
+        "name": "XYXAvoidSanity.isBelowMax5_neg",
+        "statement": "¬XYXAvoid.Challenge.isBelowMax5 XYXAvoid.Challenge.S1_mask"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.min7Graph"
+        ],
+        "name": "XYXAvoidSanity.min7Graph_neg",
+        "statement": "¬(XYXAvoid.Challenge.min7Graph 0).adj 0 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.G3_graph"
+        ],
+        "name": "XYXAvoidSanity.G3_graph_neg",
+        "statement": "¬XYXAvoid.Challenge.G3_graph.adj 0 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.arcCount"
+        ],
+        "name": "XYXAvoidSanity.arcCount_pos",
+        "statement": "XYXAvoid.Challenge.arcCount 511 = 9"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Avoidable2",
+          "XYXAvoid.Challenge.maskToDigraph",
+          "XYXAvoid.Challenge.Mask4"
+        ],
+        "name": "XYXAvoidSanity.avoidable2_neg",
+        "statement": "¬XYXAvoid.Challenge.Avoidable2 (XYXAvoid.Challenge.maskToDigraph 0)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.gamma"
+        ],
+        "name": "XYXAvoidSanity.gamma_pos",
+        "statement": "XYXAvoid.Challenge.gamma 0 = [false, false, true]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.M4_mask"
+        ],
+        "name": "XYXAvoidSanity.M4_mask_neg",
+        "statement": "XYXAvoid.Challenge.M4_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.W_gamma"
+        ],
+        "name": "XYXAvoidSanity.W_gamma_pos",
+        "statement": "XYXAvoid.Challenge.W_gamma 0 = false"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.M2_mask"
+        ],
+        "name": "XYXAvoidSanity.M2_mask_neg",
+        "statement": "XYXAvoid.Challenge.M2_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.G4_mask"
+        ],
+        "name": "XYXAvoidSanity.G4_mask_neg",
+        "statement": "XYXAvoid.Challenge.G4_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.AvoidsDigraphInf",
+          "XYXAvoid.Challenge.S1_graph",
+          "XYXAvoid.Challenge.W_alpha"
+        ],
+        "name": "XYXAvoidSanity.avoidsDigraphInf_pos",
+        "statement": "XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.S1_graph XYXAvoid.Challenge.W_alpha"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.occMeasure"
+        ],
+        "name": "XYXAvoidSanity.occMeasure_neg",
+        "statement": "(XYXAvoid.Challenge.occMeasure fun (x : Fin 2) => [false]) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.max5Graph"
+        ],
+        "name": "XYXAvoidSanity.max5Graph_pos",
+        "statement": "(XYXAvoid.Challenge.max5Graph 0).adj 0 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.M1_mask"
+        ],
+        "name": "XYXAvoidSanity.M1_mask_neg",
+        "statement": "XYXAvoid.Challenge.M1_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.fNar"
+        ],
+        "name": "XYXAvoidSanity.fNar_neg",
+        "statement": "XYXAvoid.Challenge.fNar 0 ≠ [2]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.W_sigma"
+        ],
+        "name": "XYXAvoidSanity.W_sigma_neg",
+        "statement": "XYXAvoid.Challenge.W_sigma 0 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.M5_mask"
+        ],
+        "name": "XYXAvoidSanity.M5_mask_neg",
+        "statement": "XYXAvoid.Challenge.M5_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.G4_graph"
+        ],
+        "name": "XYXAvoidSanity.G4_graph_neg",
+        "statement": "¬XYXAvoid.Challenge.G4_graph.adj 0 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.S10_graph"
+        ],
+        "name": "XYXAvoidSanity.S10_graph_neg",
+        "statement": "¬XYXAvoid.Challenge.S10_graph.adj 0 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.G2_mask"
+        ],
+        "name": "XYXAvoidSanity.G2_mask_neg",
+        "statement": "XYXAvoid.Challenge.G2_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.isAboveMin7",
+          "XYXAvoid.Challenge.S1_mask"
+        ],
+        "name": "XYXAvoidSanity.isAboveMin7_pos",
+        "statement": "XYXAvoid.Challenge.isAboveMin7 XYXAvoid.Challenge.S1_mask"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.W_alpha"
+        ],
+        "name": "XYXAvoidSanity.W_alpha_neg",
+        "statement": "XYXAvoid.Challenge.W_alpha 0 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.avoidableClasses4"
+        ],
+        "name": "XYXAvoidSanity.avoidableClasses4_neg",
+        "statement": "XYXAvoid.Challenge.avoidableClasses4.card ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.applyMorph",
+          "XYXAvoid.Challenge.fNar"
+        ],
+        "name": "XYXAvoidSanity.applyMorph_pos",
+        "statement": "XYXAvoid.Challenge.applyMorph XYXAvoid.Challenge.fNar [0] = [0, 1]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.idxOfArc"
+        ],
+        "name": "XYXAvoidSanity.idxOfArc_pos",
+        "statement": "XYXAvoid.Challenge.idxOfArc 0 1 = 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.G3_mask"
+        ],
+        "name": "XYXAvoidSanity.G3_mask_neg",
+        "statement": "XYXAvoid.Challenge.G3_mask ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.permArcInv"
+        ],
+        "name": "XYXAvoidSanity.permArcInv_neg",
+        "statement": "XYXAvoid.Challenge.permArcInv 1 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.S1_mask",
+          "XYXAvoid.Challenge.G2_mask",
+          "XYXAvoid.Challenge.G3_mask",
+          "XYXAvoid.Challenge.G4_mask",
+          "XYXAvoid.Challenge.G5_mask",
+          "XYXAvoid.Challenge.G6_mask",
+          "XYXAvoid.Challenge.S10_mask",
+          "XYXAvoid.Challenge.M1_mask",
+          "XYXAvoid.Challenge.M2_mask",
+          "XYXAvoid.Challenge.M3_mask",
+          "XYXAvoid.Challenge.M4_mask",
+          "XYXAvoid.Challenge.M5_mask"
+        ],
+        "name": "XYXAvoidSanity.masks_pos",
+        "statement": "↑XYXAvoid.Challenge.S1_mask = 511 ∧ ↑XYXAvoid.Challenge.G2_mask = 2303 ∧ ↑XYXAvoid.Challenge.G3_mask = 895 ∧ ↑XYXAvoid.Challenge.G4_mask = 3295 ∧ ↑XYXAvoid.Challenge.G5_mask = 1887 ∧ ↑XYXAvoid.Challenge.G6_mask = 3511 ∧ ↑XYXAvoid.Challenge.S10_mask = 3455 ∧ ↑XYXAvoid.Challenge.M1_mask = 1791 ∧ ↑XYXAvoid.Challenge.M2_mask = 1407 ∧ ↑XYXAvoid.Challenge.M3_mask = 2431 ∧ ↑XYXAvoid.Challenge.M4_mask = 3423 ∧ ↑XYXAvoid.Challenge.M5_mask = 3487"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.mkPerm4"
+        ],
+        "name": "XYXAvoidSanity.mkPerm4_neg",
+        "statement": "XYXAvoid.Challenge.mkPerm4 1 0 2 3 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.permArcInv"
+        ],
+        "name": "XYXAvoidSanity.permArcInv_pos",
+        "statement": "XYXAvoid.Challenge.permArcInv 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.Mask4",
+          "XYXAvoid.Challenge.nonemptyClasses4"
+        ],
+        "name": "XYXAvoidSanity.nonemptyClasses4_neg",
+        "statement": "XYXAvoid.Challenge.nonemptyClasses4.card ≠ 218"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.canon4Val",
+          "XYXAvoid.Challenge.Mask4"
+        ],
+        "name": "XYXAvoidSanity.canon4Val_neg",
+        "statement": "XYXAvoid.Challenge.canon4Val 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.Avoidable2",
+          "XYXAvoid.Challenge.S1_graph"
+        ],
+        "name": "XYXAvoidSanity.avoidable2_pos",
+        "statement": "XYXAvoid.Challenge.Avoidable2 XYXAvoid.Challenge.S1_graph"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "XYXAvoid.Challenge.maskToDigraph",
+          "XYXAvoid.Challenge.Mask4"
+        ],
+        "name": "XYXAvoidSanity.maskToDigraph_neg",
+        "statement": "¬(XYXAvoid.Challenge.maskToDigraph 0).adj 0 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.nar"
+        ],
+        "name": "XYXAvoidSanity.nar_pos",
+        "statement": "XYXAvoid.Challenge.nar 0 = 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "XYXAvoid.Challenge.fSigma"
+        ],
+        "name": "XYXAvoidSanity.fSigma_pos",
+        "statement": "XYXAvoid.Challenge.fSigma false = [false, false, true, false, true, true]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "XYXAvoid.Challenge.min7PairCompatible"
+        ],
+        "name": "XYXAvoidSanity.min7PairCompatible_neg",
+        "statement": "¬XYXAvoid.Challenge.min7PairCompatible 0 4"
+      }
+    ]
   },
   "target": "XYXAvoid",
   "spec_file": "Challenge.lean",
-  "sanity_file": null,
-  "source_doc": null,
-  "source_files": 204,
-  "sources_sha256": "7b3ea17e7714d77c0db64a30e5294eed09b5cf73a1cfc133a2dcc48ec59684aa",
+  "sanity_file": "XYXAvoid/Sanity.lean",
+  "source_files": 205,
+  "sources_sha256": "94c68c2d98f178365fd6c237b4150265554b76dafa30977088586b1e4f1d187c",
   "per_file_sha256": {
     "XYXAvoid.lean": "a32ab020d57067f439878a212ff043da67b95bb8bfd1d335e0d1c14418acac69",
     "XYXAvoid/Basic.lean": "41109cedd6178958253cc0536abbf9a23234ee28f64e9f7cd19ba85dab45dad1",
@@ -2291,8 +3865,9 @@
     "XYXAvoid/MaxLeanSigmaS1P9.lean": "97abddaec80c95946a8152a2024144ea8ac31b68a302bddf93cbe09f1d013613",
     "XYXAvoid/MaxLeanSigmaS1Tbl.lean": "fe961e893b1bf534e37a9a50a87c8fd1d3f055235e2f861a41cb77993064d66b",
     "XYXAvoid/MaxLeanUnavoidBase.lean": "73c8e9a6cd58d1420b5514cc36bf6716b87c801fde24765b2f619e6dc36aa2bb",
-    "XYXAvoid/Morphisms.lean": "654fafbf698fc24d0d5d61f41251afe86a91aac40e30e1c06f0fc94bca34160f",
-    "XYXAvoid/Tournaments.lean": "ee69fbc5760b465e5c4df383abd951d3f6675afebe66af12782ce4948b6e3e7e",
+    "XYXAvoid/Morphisms.lean": "7e80ab42b3c64a138e4c7674529ab728ef64c4abe16d792d79b9833bb973bb23",
+    "XYXAvoid/Sanity.lean": "2cb855f4ea51c14ed6877b2b4990336692983e3ecf90c3985664f6790e2c6d36",
+    "XYXAvoid/Tournaments.lean": "48591a9f4aeff1c0f605f44c37d5838b71136f07d502743a8dc39a7451e25cf4",
     "XYXAvoid/Verify.lean": "a6b7d6599dad5a2867ecb25029f0e5df0eebef5da0a1bba85c69a92bdf790504",
     "XYXAvoid/VerifyFourVariables.lean": "7fbc515ad84dd5adca2a8b018efd8f0b81fcdbd2a9e02989d97b2aef6f4504f4"
   },
@@ -2498,8 +4073,8 @@
     "XYXAvoid/MaxLeanSigmaS1P9.lean": "97abddaec80c95946a8152a2024144ea8ac31b68a302bddf93cbe09f1d013613",
     "XYXAvoid/MaxLeanSigmaS1Tbl.lean": "fe961e893b1bf534e37a9a50a87c8fd1d3f055235e2f861a41cb77993064d66b",
     "XYXAvoid/MaxLeanUnavoidBase.lean": "73c8e9a6cd58d1420b5514cc36bf6716b87c801fde24765b2f619e6dc36aa2bb",
-    "XYXAvoid/Morphisms.lean": "654fafbf698fc24d0d5d61f41251afe86a91aac40e30e1c06f0fc94bca34160f",
-    "XYXAvoid/Tournaments.lean": "ee69fbc5760b465e5c4df383abd951d3f6675afebe66af12782ce4948b6e3e7e",
+    "XYXAvoid/Morphisms.lean": "7e80ab42b3c64a138e4c7674529ab728ef64c4abe16d792d79b9833bb973bb23",
+    "XYXAvoid/Tournaments.lean": "48591a9f4aeff1c0f605f44c37d5838b71136f07d502743a8dc39a7451e25cf4",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "a01664f8a79da3ca2d2704313628483ac9e5016e4a2a18b5285e4afdc2962ad4"
   },
@@ -7202,6 +8777,30 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
+    "XYXAvoid/Sanity.lean": {
+      "code_sha256": "0ad7b2aee9454221833370f3df99b49119fd9672299be92022d7d74fc269ff78",
+      "code_lines": 211,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
     "XYXAvoid/Tournaments.lean": {
       "code_sha256": "e344d056da2b4abfee2978db94aa6d89ba2cfdce61e97892cea3ee933e9709bd",
       "code_lines": 1624,
@@ -7366,6 +8965,136 @@
     "lakefile.toml": "b226d90099298ec815faaf287c8794c3b4fef32d386764ddfd19dadcb6932f48"
   },
   "allow_native_decide": false,
-  "audit": null,
-  "sanity": null
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "XYXAvoidSanity.four_var_classification_uncond_nonvacuous",
+      "XYXAvoidSanity.four_var_le8_unavoidable_uncond_nonvacuous",
+      "XYXAvoidSanity.lem_mask_dichotomy_complete_nonvacuous",
+      "XYXAvoidSanity.freeze_or_desub_soundness_nonvacuous",
+      "XYXAvoidSanity.hasBit_zero_eq_false",
+      "XYXAvoidSanity.prefixOf_pos",
+      "XYXAvoidSanity.prefixOf_neg",
+      "XYXAvoidSanity.isFactorInf_pos",
+      "XYXAvoidSanity.isFactorInf_neg",
+      "XYXAvoidSanity.looplessDigraph_pos",
+      "XYXAvoidSanity.looplessDigraph_neg",
+      "XYXAvoidSanity.digraphEmb_pos",
+      "XYXAvoidSanity.digraphEmb_neg",
+      "XYXAvoidSanity.occursDigraphInf_pos",
+      "XYXAvoidSanity.occursDigraphInf_neg",
+      "XYXAvoidSanity.avoidsDigraphInf_pos",
+      "XYXAvoidSanity.avoidsDigraphInf_neg",
+      "XYXAvoidSanity.avoidable2_pos",
+      "XYXAvoidSanity.avoidable2_neg",
+      "XYXAvoidSanity.occMeasure_pos",
+      "XYXAvoidSanity.occMeasure_neg",
+      "XYXAvoidSanity.pow2_pos",
+      "XYXAvoidSanity.pow2_neg",
+      "XYXAvoidSanity.hasBit_pos",
+      "XYXAvoidSanity.hasBit_neg",
+      "XYXAvoidSanity.packBits_pos",
+      "XYXAvoidSanity.packBits_neg",
+      "XYXAvoidSanity.arcOfIdx_pos",
+      "XYXAvoidSanity.arcOfIdx_neg",
+      "XYXAvoidSanity.idxOfArc_pos",
+      "XYXAvoidSanity.idxOfArc_neg",
+      "XYXAvoidSanity.maskToDigraph_pos",
+      "XYXAvoidSanity.maskToDigraph_neg",
+      "XYXAvoidSanity.arcCount_pos",
+      "XYXAvoidSanity.arcCount_neg",
+      "XYXAvoidSanity.mkPerm4_pos",
+      "XYXAvoidSanity.mkPerm4_neg",
+      "XYXAvoidSanity.perm4Fun_pos",
+      "XYXAvoidSanity.perm4Fun_neg",
+      "XYXAvoidSanity.perm4InvIdx_pos",
+      "XYXAvoidSanity.perm4InvIdx_neg",
+      "XYXAvoidSanity.permArc_pos",
+      "XYXAvoidSanity.permArc_neg",
+      "XYXAvoidSanity.permArcInv_pos",
+      "XYXAvoidSanity.permArcInv_neg",
+      "XYXAvoidSanity.permMaskNat_pos",
+      "XYXAvoidSanity.permMaskNat_neg",
+      "XYXAvoidSanity.canon4Val_pos",
+      "XYXAvoidSanity.canon4Val_neg",
+      "XYXAvoidSanity.canon4_pos",
+      "XYXAvoidSanity.canon4_neg",
+      "XYXAvoidSanity.allClasses4_pos",
+      "XYXAvoidSanity.allClasses4_neg",
+      "XYXAvoidSanity.nonemptyClasses4_pos",
+      "XYXAvoidSanity.nonemptyClasses4_neg",
+      "XYXAvoidSanity.masks_pos",
+      "XYXAvoidSanity.S1_mask_neg",
+      "XYXAvoidSanity.G2_mask_neg",
+      "XYXAvoidSanity.G3_mask_neg",
+      "XYXAvoidSanity.G4_mask_neg",
+      "XYXAvoidSanity.G5_mask_neg",
+      "XYXAvoidSanity.G6_mask_neg",
+      "XYXAvoidSanity.S10_mask_neg",
+      "XYXAvoidSanity.M1_mask_neg",
+      "XYXAvoidSanity.M2_mask_neg",
+      "XYXAvoidSanity.M3_mask_neg",
+      "XYXAvoidSanity.M4_mask_neg",
+      "XYXAvoidSanity.M5_mask_neg",
+      "XYXAvoidSanity.min7Masks_pos",
+      "XYXAvoidSanity.min7Masks_neg",
+      "XYXAvoidSanity.max5Masks_pos",
+      "XYXAvoidSanity.max5Masks_neg",
+      "XYXAvoidSanity.graphs_pos",
+      "XYXAvoidSanity.S1_graph_neg",
+      "XYXAvoidSanity.G2_graph_neg",
+      "XYXAvoidSanity.G3_graph_neg",
+      "XYXAvoidSanity.G4_graph_neg",
+      "XYXAvoidSanity.G5_graph_neg",
+      "XYXAvoidSanity.G6_graph_neg",
+      "XYXAvoidSanity.S10_graph_neg",
+      "XYXAvoidSanity.min7Graph_pos",
+      "XYXAvoidSanity.min7Graph_neg",
+      "XYXAvoidSanity.max5Graph_pos",
+      "XYXAvoidSanity.max5Graph_neg",
+      "XYXAvoidSanity.isAboveMin7_pos",
+      "XYXAvoidSanity.isAboveMin7_neg",
+      "XYXAvoidSanity.isBelowMax5_pos",
+      "XYXAvoidSanity.isBelowMax5_neg",
+      "XYXAvoidSanity.avoidableClasses4_pos",
+      "XYXAvoidSanity.avoidableClasses4_neg",
+      "XYXAvoidSanity.unavoidableClasses4_pos",
+      "XYXAvoidSanity.unavoidableClasses4_neg",
+      "XYXAvoidSanity.applyMorph_pos",
+      "XYXAvoidSanity.applyMorph_neg",
+      "XYXAvoidSanity.iterMorph_pos",
+      "XYXAvoidSanity.iterMorph_neg",
+      "XYXAvoidSanity.fNar_pos",
+      "XYXAvoidSanity.fNar_neg",
+      "XYXAvoidSanity.nar_pos",
+      "XYXAvoidSanity.nar_neg",
+      "XYXAvoidSanity.alpha_pos",
+      "XYXAvoidSanity.alpha_neg",
+      "XYXAvoidSanity.beta_pos",
+      "XYXAvoidSanity.beta_neg",
+      "XYXAvoidSanity.gamma_pos",
+      "XYXAvoidSanity.gamma_neg",
+      "XYXAvoidSanity.W_alpha_pos",
+      "XYXAvoidSanity.W_alpha_neg",
+      "XYXAvoidSanity.W_beta_pos",
+      "XYXAvoidSanity.W_beta_neg",
+      "XYXAvoidSanity.W_gamma_pos",
+      "XYXAvoidSanity.W_gamma_neg",
+      "XYXAvoidSanity.fSigma_pos",
+      "XYXAvoidSanity.fSigma_neg",
+      "XYXAvoidSanity.W_sigma_pos",
+      "XYXAvoidSanity.W_sigma_neg",
+      "XYXAvoidSanity.min7PairCompatible_pos",
+      "XYXAvoidSanity.min7PairCompatible_neg"
+    ],
+    "nonvacuous_witnesses": 4,
+    "positive_tests": 49,
+    "negative_tests": 65,
+    "errors": []
+  }
 }

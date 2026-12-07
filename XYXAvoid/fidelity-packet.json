@@ -1,0 +1,595 @@
+{
+  "schema_version": 1,
+  "kind": "fidelity-packet",
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "XYXAvoid.Challenge.four_var_classification_uncond",
+      "statement": "\u2200 (G : XYXAvoid.Challenge.LooplessDigraph (Fin 4)), XYXAvoid.Challenge.Avoidable2 G \u2194 \u2203 (i : Fin 7), Nonempty (XYXAvoid.Challenge.DigraphEmb (XYXAvoid.Challenge.min7Graph i) G)",
+      "statement_sha256": "8502d293bc3f6867775b852328c720167559c68aa1cc9902b1bc1df6f8eabdb3"
+    },
+    {
+      "name": "XYXAvoid.Challenge.four_var_le8_unavoidable_uncond",
+      "statement": "\u2200 (m : XYXAvoid.Challenge.Mask4), XYXAvoid.Challenge.arcCount \u2191m \u2264 8 \u2192 \u00acXYXAvoid.Challenge.Avoidable2 (XYXAvoid.Challenge.maskToDigraph m)",
+      "statement_sha256": "daef66cfac1636d59d41db89e621771d7e870e3baa341d7177c203746dbbb006",
+      "statement_typed": "\u2200 (m : XYXAvoid.Challenge.Mask4), XYXAvoid.Challenge.arcCount (\u2191m : \u2115) \u2264 8 \u2192 \u00acXYXAvoid.Challenge.Avoidable2 (XYXAvoid.Challenge.maskToDigraph m)"
+    },
+    {
+      "name": "XYXAvoid.Challenge.freeze_or_desub_soundness",
+      "statement": "\u2200 {V : Type u_1} {\u03b1 : Type u_2} {State : Type u_3} [inst : Fintype V] (G : XYXAvoid.Challenge.LooplessDigraph V) (W : \u2115 \u2192 \u03b1) (freeVars : State \u2192 \u2115) (Sat : State \u2192 \u2115 \u2192 Prop) (Cert : Set State), \u2200 s\u2080 \u2208 Cert, (\u2200 (h : V \u2192 List \u03b1), (\u2200 (v : V), h v \u2260 []) \u2192 (\u2200 (u v : V), G.adj u v \u2192 XYXAvoid.Challenge.IsFactorInf (h u ++ h v ++ h u) W) \u2192 Sat s\u2080 (XYXAvoid.Challenge.occMeasure h)) \u2192 (\u2200 s \u2208 Cert, \u2200 (\u03bc : \u2115), Sat s \u03bc \u2192 (\u2203 s' \u2208 Cert, freeVars s' < freeVars s \u2227 \u2203 (\u03bc' : \u2115), Sat s' \u03bc') \u2228 \u2203 s' \u2208 Cert, freeVars s' = freeVars s \u2227 \u2203 \u03bc' < \u03bc, Sat s' \u03bc') \u2192 XYXAvoid.Challenge.AvoidsDigraphInf G W",
+      "statement_sha256": "6bafe85dd09c24b410190f6241b2bbe7851cc259b837035ce0475968ea7f773a"
+    },
+    {
+      "name": "XYXAvoid.Challenge.lem_card_avoidable_complete",
+      "statement": "XYXAvoid.Challenge.avoidableClasses4.card = 12 \u2227 XYXAvoid.Challenge.unavoidableClasses4.card = 205 \u2227 {c \u2208 XYXAvoid.Challenge.avoidableClasses4 | XYXAvoid.Challenge.arcCount \u2191c = 9}.card = 6 \u2227 {c \u2208 XYXAvoid.Challenge.nonemptyClasses4 | XYXAvoid.Challenge.Avoidable2 (XYXAvoid.Challenge.maskToDigraph c)}.card = 12 \u2227 {c \u2208 XYXAvoid.Challenge.nonemptyClasses4 | \u00acXYXAvoid.Challenge.Avoidable2 (XYXAvoid.Challenge.maskToDigraph c)}.card = 205 \u2227 {c \u2208 XYXAvoid.Challenge.nonemptyClasses4 | XYXAvoid.Challenge.arcCount \u2191c = 9 \u2227 XYXAvoid.Challenge.Avoidable2 (XYXAvoid.Challenge.maskToDigraph c)}.card = 6",
+      "statement_sha256": "048a6ea23379fdf29a773a655e736861510fcca06931dfa520993793e5079cdb",
+      "statement_typed": "XYXAvoid.Challenge.avoidableClasses4.card = 12 \u2227 XYXAvoid.Challenge.unavoidableClasses4.card = 205 \u2227 {c \u2208 XYXAvoid.Challenge.avoidableClasses4 | XYXAvoid.Challenge.arcCount (\u2191c : \u2115) = 9}.card = 6 \u2227 {c \u2208 XYXAvoid.Challenge.nonemptyClasses4 | XYXAvoid.Challenge.Avoidable2 (XYXAvoid.Challenge.maskToDigraph c)}.card = 12 \u2227 {c \u2208 XYXAvoid.Challenge.nonemptyClasses4 | \u00acXYXAvoid.Challenge.Avoidable2 (XYXAvoid.Challenge.maskToDigraph c)}.card = 205 \u2227 {c \u2208 XYXAvoid.Challenge.nonemptyClasses4 | XYXAvoid.Challenge.arcCount (\u2191c : \u2115) = 9 \u2227 XYXAvoid.Challenge.Avoidable2 (XYXAvoid.Challenge.maskToDigraph c)}.card = 6"
+    },
+    {
+      "name": "XYXAvoid.Challenge.lem_card_classes_complete",
+      "statement": "XYXAvoid.Challenge.nonemptyClasses4.card = 217 \u2227 XYXAvoid.Challenge.allClasses4.card = 218",
+      "statement_sha256": "c71c2b768fccad3ae71bd95ac9fcc57cd03485865375ca0415583ee6f4b403d1"
+    },
+    {
+      "name": "XYXAvoid.Challenge.lem_mask_dichotomy_complete",
+      "statement": "\u2200 (m : XYXAvoid.Challenge.Mask4), (XYXAvoid.Challenge.isAboveMin7 m \u2228 XYXAvoid.Challenge.isBelowMax5 m) \u2227 \u00ac(XYXAvoid.Challenge.isAboveMin7 m \u2227 XYXAvoid.Challenge.isBelowMax5 m)",
+      "statement_sha256": "700f5a1ce9ed640a4aa65825fad1f56295436cffe9ec4cb1d6fbd68a7e5841bb"
+    },
+    {
+      "name": "XYXAvoid.Challenge.prop_boundary_certs_uncond",
+      "statement": "(\u2200 (j : Fin 5), \u00acXYXAvoid.Challenge.Avoidable2 (XYXAvoid.Challenge.max5Graph j)) \u2227 (XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.S1_graph XYXAvoid.Challenge.W_alpha \u2227 XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.G2_graph XYXAvoid.Challenge.W_alpha \u2227 XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.G3_graph XYXAvoid.Challenge.W_alpha \u2227 XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.G4_graph XYXAvoid.Challenge.W_alpha \u2227 XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.G6_graph XYXAvoid.Challenge.W_alpha) \u2227 (XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.G4_graph XYXAvoid.Challenge.W_beta \u2227 XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.G5_graph XYXAvoid.Challenge.W_beta \u2227 XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.G6_graph XYXAvoid.Challenge.W_beta) \u2227 (XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.S1_graph XYXAvoid.Challenge.W_gamma \u2227 XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.G6_graph XYXAvoid.Challenge.W_gamma \u2227 XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.S10_graph XYXAvoid.Challenge.W_gamma) \u2227 XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.S1_graph XYXAvoid.Challenge.W_sigma \u2227 XYXAvoid.Challenge.AvoidsDigraphInf XYXAvoid.Challenge.S10_graph XYXAvoid.Challenge.W_sigma",
+      "statement_sha256": "c44ba5319a0d7428796f35d7cd2d7a34c893b980b84016822c0465ceb21f0734"
+    },
+    {
+      "name": "XYXAvoid.Challenge.prop_joint_avoidance_uncond",
+      "statement": "(\u2200 (W : \u2115 \u2192 Bool), \u2203 (i : Fin 7), XYXAvoid.Challenge.OccursDigraphInf (XYXAvoid.Challenge.min7Graph i) W) \u2227 (\u2200 (i j : Fin 7), XYXAvoid.Challenge.min7PairCompatible i j \u2194 \u00ac(i = 0 \u2227 j = 4 \u2228 i = 4 \u2227 j = 0 \u2228 i = 1 \u2227 j = 4 \u2228 i = 4 \u2227 j = 1 \u2228 i = 2 \u2227 j = 4 \u2228 i = 4 \u2227 j = 2 \u2228 i = 4 \u2227 j = 6 \u2228 i = 6 \u2227 j = 4 \u2228 i = 2 \u2227 j = 6 \u2228 i = 6 \u2227 j = 2 \u2228 i = 3 \u2227 j = 6 \u2228 i = 6 \u2227 j = 3 \u2228 i = 1 \u2227 j = 6 \u2228 i = 6 \u2227 j = 1)) \u2227 (\u2200 (i : Fin 7), XYXAvoid.Challenge.AvoidsDigraphInf (XYXAvoid.Challenge.min7Graph i) XYXAvoid.Challenge.W_alpha \u2228 XYXAvoid.Challenge.AvoidsDigraphInf (XYXAvoid.Challenge.min7Graph i) XYXAvoid.Challenge.W_beta \u2228 XYXAvoid.Challenge.AvoidsDigraphInf (XYXAvoid.Challenge.min7Graph i) XYXAvoid.Challenge.W_gamma) \u2227 \u2200 (W\u2081 W\u2082 : \u2115 \u2192 Bool), \u00ac\u2200 (i : Fin 7), XYXAvoid.Challenge.AvoidsDigraphInf (XYXAvoid.Challenge.min7Graph i) W\u2081 \u2228 XYXAvoid.Challenge.AvoidsDigraphInf (XYXAvoid.Challenge.min7Graph i) W\u2082",
+      "statement_sha256": "7203accffdd78eaaee7ad5ca446a2c592c50170738c45b61820dcf741e10110d"
+    }
+  ],
+  "definitions": [
+    {
+      "name": "XYXAvoid.Challenge.Avoidable2",
+      "kind": "def",
+      "type": "{V : Type u_1} \u2192 XYXAvoid.Challenge.LooplessDigraph V \u2192 Prop",
+      "value": "fun {V : Type u_1} (G : XYXAvoid.Challenge.LooplessDigraph V) =>\n  \u2203 (W : \u2115 \u2192 Bool), XYXAvoid.Challenge.AvoidsDigraphInf G W"
+    },
+    {
+      "name": "XYXAvoid.Challenge.AvoidsDigraphInf",
+      "kind": "def",
+      "type": "{V : Type u_1} \u2192 {\u03b1 : Type u_2} \u2192 XYXAvoid.Challenge.LooplessDigraph V \u2192 (\u2115 \u2192 \u03b1) \u2192 Prop",
+      "value": "fun {V : Type u_1} {\u03b1 : Type u_2} (G : XYXAvoid.Challenge.LooplessDigraph V) (W : \u2115 \u2192 \u03b1) =>\n  \u00acXYXAvoid.Challenge.OccursDigraphInf G W"
+    },
+    {
+      "name": "XYXAvoid.Challenge.DigraphEmb",
+      "kind": "structure",
+      "type": "{V\u2081 : Type u_1} \u2192\n  {V\u2082 : Type u_2} \u2192 XYXAvoid.Challenge.LooplessDigraph V\u2081 \u2192 XYXAvoid.Challenge.LooplessDigraph V\u2082 \u2192 Type (max u_1 u_2)",
+      "constructors": [
+        {
+          "name": "XYXAvoid.Challenge.DigraphEmb.mk",
+          "type": "{V\u2081 : Type u_1} \u2192\n  {V\u2082 : Type u_2} \u2192\n    {H : XYXAvoid.Challenge.LooplessDigraph V\u2081} \u2192\n      {G : XYXAvoid.Challenge.LooplessDigraph V\u2082} \u2192\n        (toEquiv : V\u2081 \u2243 V\u2082) \u2192\n          (\u2200 {u v : V\u2081}, H.adj u v \u2192 G.adj (toEquiv u) (toEquiv v)) \u2192 XYXAvoid.Challenge.DigraphEmb H G",
+          "arguments": [
+            {
+              "name": "toEquiv",
+              "binder": "explicit",
+              "type": "V\u2081 \u2243 V\u2082"
+            },
+            {
+              "name": "map_adj",
+              "binder": "explicit",
+              "type": "\u2200 {u v : V\u2081}, H.adj u v \u2192 G.adj (toEquiv u) (toEquiv v)",
+              "type_typed": "\u2200 {u v : V\u2081}, H.adj u v \u2192 G.adj ((toEquiv : V\u2081 \u2192 V\u2082) u) ((toEquiv : V\u2081 \u2192 V\u2082) v)"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "toEquiv",
+          "projection": "XYXAvoid.Challenge.DigraphEmb.toEquiv",
+          "binder": "explicit",
+          "type": "V\u2081 \u2243 V\u2082"
+        },
+        {
+          "name": "map_adj",
+          "projection": "XYXAvoid.Challenge.DigraphEmb.map_adj",
+          "binder": "explicit",
+          "type": "\u2200 {u v : V\u2081}, H.adj u v \u2192 G.adj (toEquiv u) (toEquiv v)",
+          "type_typed": "\u2200 {u v : V\u2081}, H.adj u v \u2192 G.adj ((toEquiv : V\u2081 \u2192 V\u2082) u) ((toEquiv : V\u2081 \u2192 V\u2082) v)"
+        }
+      ]
+    },
+    {
+      "name": "XYXAvoid.Challenge.G2_graph",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.LooplessDigraph (Fin 4)",
+      "value": "XYXAvoid.Challenge.maskToDigraph XYXAvoid.Challenge.G2_mask"
+    },
+    {
+      "name": "XYXAvoid.Challenge.G2_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "2303"
+    },
+    {
+      "name": "XYXAvoid.Challenge.G3_graph",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.LooplessDigraph (Fin 4)",
+      "value": "XYXAvoid.Challenge.maskToDigraph XYXAvoid.Challenge.G3_mask"
+    },
+    {
+      "name": "XYXAvoid.Challenge.G3_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "895"
+    },
+    {
+      "name": "XYXAvoid.Challenge.G4_graph",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.LooplessDigraph (Fin 4)",
+      "value": "XYXAvoid.Challenge.maskToDigraph XYXAvoid.Challenge.G4_mask"
+    },
+    {
+      "name": "XYXAvoid.Challenge.G4_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "3295"
+    },
+    {
+      "name": "XYXAvoid.Challenge.G5_graph",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.LooplessDigraph (Fin 4)",
+      "value": "XYXAvoid.Challenge.maskToDigraph XYXAvoid.Challenge.G5_mask"
+    },
+    {
+      "name": "XYXAvoid.Challenge.G5_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "1887"
+    },
+    {
+      "name": "XYXAvoid.Challenge.G6_graph",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.LooplessDigraph (Fin 4)",
+      "value": "XYXAvoid.Challenge.maskToDigraph XYXAvoid.Challenge.G6_mask"
+    },
+    {
+      "name": "XYXAvoid.Challenge.G6_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "3511"
+    },
+    {
+      "name": "XYXAvoid.Challenge.IsFactorInf",
+      "kind": "def",
+      "type": "{\u03b1 : Type u_1} \u2192 List \u03b1 \u2192 (\u2115 \u2192 \u03b1) \u2192 Prop",
+      "value": "fun {\u03b1 : Type u_1} (u : List \u03b1) (W : \u2115 \u2192 \u03b1) => \u2203 (i : \u2115), \u2200 (j : \u2115) (hj : j < u.length), W (i + j) = u[j]"
+    },
+    {
+      "name": "XYXAvoid.Challenge.LooplessDigraph",
+      "kind": "structure",
+      "type": "Type u_1 \u2192 Type u_1",
+      "constructors": [
+        {
+          "name": "XYXAvoid.Challenge.LooplessDigraph.mk",
+          "type": "{V : Type u_1} \u2192 (adj : V \u2192 V \u2192 Prop) \u2192 (\u2200 (v : V), \u00acadj v v) \u2192 XYXAvoid.Challenge.LooplessDigraph V",
+          "arguments": [
+            {
+              "name": "adj",
+              "binder": "explicit",
+              "type": "V \u2192 V \u2192 Prop"
+            },
+            {
+              "name": "loopless",
+              "binder": "explicit",
+              "type": "\u2200 (v : V), \u00acadj v v"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "adj",
+          "projection": "XYXAvoid.Challenge.LooplessDigraph.adj",
+          "binder": "explicit",
+          "type": "V \u2192 V \u2192 Prop"
+        },
+        {
+          "name": "loopless",
+          "projection": "XYXAvoid.Challenge.LooplessDigraph.loopless",
+          "binder": "explicit",
+          "type": "\u2200 (v : V), \u00acadj v v"
+        }
+      ]
+    },
+    {
+      "name": "XYXAvoid.Challenge.M1_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "1791"
+    },
+    {
+      "name": "XYXAvoid.Challenge.M2_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "1407"
+    },
+    {
+      "name": "XYXAvoid.Challenge.M3_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "2431"
+    },
+    {
+      "name": "XYXAvoid.Challenge.M4_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "3423"
+    },
+    {
+      "name": "XYXAvoid.Challenge.M5_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "3487"
+    },
+    {
+      "name": "XYXAvoid.Challenge.Mask4",
+      "kind": "def",
+      "type": "Type",
+      "value": "Fin 4096"
+    },
+    {
+      "name": "XYXAvoid.Challenge.OccursDigraphInf",
+      "kind": "def",
+      "type": "{V : Type u_1} \u2192 {\u03b1 : Type u_2} \u2192 XYXAvoid.Challenge.LooplessDigraph V \u2192 (\u2115 \u2192 \u03b1) \u2192 Prop",
+      "value": "fun {V : Type u_1} {\u03b1 : Type u_2} (G : XYXAvoid.Challenge.LooplessDigraph V) (W : \u2115 \u2192 \u03b1) =>\n  \u2203 (h : V \u2192 List \u03b1),\n    (\u2200 (v : V), h v \u2260 []) \u2227 \u2200 (u v : V), G.adj u v \u2192 XYXAvoid.Challenge.IsFactorInf (h u ++ h v ++ h u) W"
+    },
+    {
+      "name": "XYXAvoid.Challenge.S10_graph",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.LooplessDigraph (Fin 4)",
+      "value": "XYXAvoid.Challenge.maskToDigraph XYXAvoid.Challenge.S10_mask"
+    },
+    {
+      "name": "XYXAvoid.Challenge.S10_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "3455"
+    },
+    {
+      "name": "XYXAvoid.Challenge.S1_graph",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.LooplessDigraph (Fin 4)",
+      "value": "XYXAvoid.Challenge.maskToDigraph XYXAvoid.Challenge.S1_mask"
+    },
+    {
+      "name": "XYXAvoid.Challenge.S1_mask",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4",
+      "value": "511"
+    },
+    {
+      "name": "XYXAvoid.Challenge.W_alpha",
+      "kind": "def",
+      "type": "\u2115 \u2192 Bool",
+      "value": "fun (i : \u2115) =>\n  (XYXAvoid.Challenge.applyMorph XYXAvoid.Challenge.alpha\n        (XYXAvoid.Challenge.prefixOf XYXAvoid.Challenge.nar (i + 1))).getD\n    i false"
+    },
+    {
+      "name": "XYXAvoid.Challenge.W_beta",
+      "kind": "def",
+      "type": "\u2115 \u2192 Bool",
+      "value": "fun (i : \u2115) =>\n  (XYXAvoid.Challenge.applyMorph XYXAvoid.Challenge.beta\n        (XYXAvoid.Challenge.prefixOf XYXAvoid.Challenge.nar (i + 1))).getD\n    i false"
+    },
+    {
+      "name": "XYXAvoid.Challenge.W_gamma",
+      "kind": "def",
+      "type": "\u2115 \u2192 Bool",
+      "value": "fun (i : \u2115) =>\n  (XYXAvoid.Challenge.applyMorph XYXAvoid.Challenge.gamma\n        (XYXAvoid.Challenge.prefixOf XYXAvoid.Challenge.nar (i + 1))).getD\n    i false"
+    },
+    {
+      "name": "XYXAvoid.Challenge.W_sigma",
+      "kind": "def",
+      "type": "\u2115 \u2192 Bool",
+      "value": "fun (i : \u2115) => (XYXAvoid.Challenge.iterMorph XYXAvoid.Challenge.fSigma i [false]).getD i false"
+    },
+    {
+      "name": "XYXAvoid.Challenge.allClasses4",
+      "kind": "def",
+      "type": "Finset XYXAvoid.Challenge.Mask4",
+      "value": "Finset.image XYXAvoid.Challenge.canon4 Finset.univ"
+    },
+    {
+      "name": "XYXAvoid.Challenge.alpha",
+      "kind": "def",
+      "type": "Fin 3 \u2192 List Bool",
+      "value": "fun (x : Fin 3) =>\n  match x with\n  | 0 => [false]\n  | 1 => [true, true]\n  | 2 => [false, true]"
+    },
+    {
+      "name": "XYXAvoid.Challenge.applyMorph",
+      "kind": "def",
+      "type": "{\u03b1 : Type u_1} \u2192 {\u03b2 : Type u_2} \u2192 (\u03b1 \u2192 List \u03b2) \u2192 List \u03b1 \u2192 List \u03b2",
+      "value": "fun {\u03b1 : Type u_1} {\u03b2 : Type u_2} (f : \u03b1 \u2192 List \u03b2) (w : List \u03b1) => List.flatMap f w"
+    },
+    {
+      "name": "XYXAvoid.Challenge.arcCount",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115",
+      "value": "fun (m : \u2115) => List.countP (fun (i : Fin 12) => XYXAvoid.Challenge.hasBit m i) (List.finRange 12)"
+    },
+    {
+      "name": "XYXAvoid.Challenge.arcOfIdx",
+      "kind": "def",
+      "type": "Fin 12 \u2192 Fin 4 \u00d7 Fin 4",
+      "value": "fun (i : Fin 12) =>\n  match \u2191i with\n  | 0 => (0, 1)\n  | 1 => (0, 2)\n  | 2 => (0, 3)\n  | 3 => (1, 0)\n  | 4 => (1, 2)\n  | 5 => (1, 3)\n  | 6 => (2, 0)\n  | 7 => (2, 1)\n  | 8 => (2, 3)\n  | 9 => (3, 0)\n  | 10 => (3, 1)\n  | x => (3, 2)",
+      "value_typed": "fun (i : Fin 12) =>\n  match (\u2191i : \u2115) with\n  | 0 => (0, 1)\n  | 1 => (0, 2)\n  | 2 => (0, 3)\n  | 3 => (1, 0)\n  | 4 => (1, 2)\n  | 5 => (1, 3)\n  | 6 => (2, 0)\n  | 7 => (2, 1)\n  | 8 => (2, 3)\n  | 9 => (3, 0)\n  | 10 => (3, 1)\n  | x => (3, 2)",
+      "equations": [
+        {
+          "name": "XYXAvoid.Challenge.arcOfIdx.eq_1",
+          "statement": "\u2200 (i : Fin 12),\n  XYXAvoid.Challenge.arcOfIdx i =\n    match (\u2191i : \u2115) with\n    | 0 => (0, 1)\n    | 1 => (0, 2)\n    | 2 => (0, 3)\n    | 3 => (1, 0)\n    | 4 => (1, 2)\n    | 5 => (1, 3)\n    | 6 => (2, 0)\n    | 7 => (2, 1)\n    | 8 => (2, 3)\n    | 9 => (3, 0)\n    | 10 => (3, 1)\n    | x => (3, 2)"
+        }
+      ]
+    },
+    {
+      "name": "XYXAvoid.Challenge.avoidableClasses4",
+      "kind": "def",
+      "type": "Finset XYXAvoid.Challenge.Mask4",
+      "value": "Finset.filter XYXAvoid.Challenge.isAboveMin7 XYXAvoid.Challenge.nonemptyClasses4"
+    },
+    {
+      "name": "XYXAvoid.Challenge.beta",
+      "kind": "def",
+      "type": "Fin 3 \u2192 List Bool",
+      "value": "fun (x : Fin 3) =>\n  match x with\n  | 0 => [false, true]\n  | 1 => [false]\n  | 2 => [false, true, true, false]"
+    },
+    {
+      "name": "XYXAvoid.Challenge.canon4",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4 \u2192 XYXAvoid.Challenge.Mask4",
+      "value": "fun (m : XYXAvoid.Challenge.Mask4) => Fin.ofNat 4096 (XYXAvoid.Challenge.canon4Val m)",
+      "equations": [
+        {
+          "name": "XYXAvoid.Challenge.canon4.eq_1",
+          "statement": "\u2200 (m : XYXAvoid.Challenge.Mask4), XYXAvoid.Challenge.canon4 m = Fin.ofNat 4096 (XYXAvoid.Challenge.canon4Val m)"
+        }
+      ]
+    },
+    {
+      "name": "XYXAvoid.Challenge.canon4Val",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4 \u2192 \u2115",
+      "value": "fun (m : XYXAvoid.Challenge.Mask4) =>\n  List.foldl (fun (acc : \u2115) (k : Fin 24) => acc.min (XYXAvoid.Challenge.permMaskNat k \u2191m)) (\u2191m) (List.finRange 24)",
+      "value_typed": "fun (m : XYXAvoid.Challenge.Mask4) =>\n  List.foldl (fun (acc : \u2115) (k : Fin 24) => acc.min (XYXAvoid.Challenge.permMaskNat k (\u2191m : \u2115))) (\u2191m : \u2115)\n    (List.finRange 24)"
+    },
+    {
+      "name": "XYXAvoid.Challenge.fNar",
+      "kind": "def",
+      "type": "Fin 3 \u2192 List (Fin 3)",
+      "value": "fun (x : Fin 3) =>\n  match x with\n  | 0 => [0, 1]\n  | 1 => [2]\n  | 2 => [0]",
+      "equations": [
+        {
+          "name": "XYXAvoid.Challenge.fNar.eq_1",
+          "statement": "XYXAvoid.Challenge.fNar 0 = [0, 1]"
+        },
+        {
+          "name": "XYXAvoid.Challenge.fNar.eq_2",
+          "statement": "XYXAvoid.Challenge.fNar 1 = [2]"
+        },
+        {
+          "name": "XYXAvoid.Challenge.fNar.eq_3",
+          "statement": "XYXAvoid.Challenge.fNar 2 = [0]"
+        }
+      ]
+    },
+    {
+      "name": "XYXAvoid.Challenge.fSigma",
+      "kind": "def",
+      "type": "Bool \u2192 List Bool",
+      "value": "fun (x : Bool) =>\n  match x with\n  | false => [false, false, true, false, true, true]\n  | true => [false, false, true, true, false, false, true]"
+    },
+    {
+      "name": "XYXAvoid.Challenge.gamma",
+      "kind": "def",
+      "type": "Fin 3 \u2192 List Bool",
+      "value": "fun (x : Fin 3) =>\n  match x with\n  | 0 => [false, false, true]\n  | 1 => [true, false, false, true]\n  | 2 => [true, false, true]"
+    },
+    {
+      "name": "XYXAvoid.Challenge.hasBit",
+      "kind": "def",
+      "type": "\u2115 \u2192 Fin 12 \u2192 Bool",
+      "value": "fun (m : \u2115) (i : Fin 12) => m / XYXAvoid.Challenge.pow2 i % 2 == 1"
+    },
+    {
+      "name": "XYXAvoid.Challenge.idxOfArc",
+      "kind": "def",
+      "type": "Fin 4 \u2192 Fin 4 \u2192 Fin 12",
+      "value": "fun (u v : Fin 4) =>\n  match \u2191u, \u2191v with\n  | 0, 1 => 0\n  | 0, 2 => 1\n  | 0, 3 => 2\n  | 1, 0 => 3\n  | 1, 2 => 4\n  | 1, 3 => 5\n  | 2, 0 => 6\n  | 2, 1 => 7\n  | 2, 3 => 8\n  | 3, 0 => 9\n  | 3, 1 => 10\n  | 3, 2 => 11\n  | x, x_1 => 0",
+      "value_typed": "fun (u v : Fin 4) =>\n  match (\u2191u : \u2115), (\u2191v : \u2115) with\n  | 0, 1 => 0\n  | 0, 2 => 1\n  | 0, 3 => 2\n  | 1, 0 => 3\n  | 1, 2 => 4\n  | 1, 3 => 5\n  | 2, 0 => 6\n  | 2, 1 => 7\n  | 2, 3 => 8\n  | 3, 0 => 9\n  | 3, 1 => 10\n  | 3, 2 => 11\n  | x, x_1 => 0"
+    },
+    {
+      "name": "XYXAvoid.Challenge.isAboveMin7",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4 \u2192 Prop",
+      "value": "fun (c : XYXAvoid.Challenge.Mask4) =>\n  \u2203 (i : Fin 7),\n    Nonempty (XYXAvoid.Challenge.DigraphEmb (XYXAvoid.Challenge.min7Graph i) (XYXAvoid.Challenge.maskToDigraph c))"
+    },
+    {
+      "name": "XYXAvoid.Challenge.isBelowMax5",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4 \u2192 Prop",
+      "value": "fun (c : XYXAvoid.Challenge.Mask4) =>\n  \u2203 (j : Fin 5),\n    Nonempty (XYXAvoid.Challenge.DigraphEmb (XYXAvoid.Challenge.maskToDigraph c) (XYXAvoid.Challenge.max5Graph j))"
+    },
+    {
+      "name": "XYXAvoid.Challenge.iterMorph",
+      "kind": "def",
+      "type": "{\u03b1 : Type u_1} \u2192 (\u03b1 \u2192 List \u03b1) \u2192 \u2115 \u2192 List \u03b1 \u2192 List \u03b1",
+      "value": "fun {\u03b1 : Type u_1} (f : \u03b1 \u2192 List \u03b1) (x : \u2115) (x_1 : List \u03b1) =>\n  Nat.brecOn (motive := fun (x : \u2115) => List \u03b1 \u2192 List \u03b1) x (XYXAvoid.Challenge.iterMorph._f f) x_1",
+      "equations": [
+        {
+          "name": "XYXAvoid.Challenge.iterMorph.eq_1",
+          "statement": "\u2200 {\u03b1 : Type u_1} (f : \u03b1 \u2192 List \u03b1) (x : List \u03b1), XYXAvoid.Challenge.iterMorph f 0 x = x"
+        },
+        {
+          "name": "XYXAvoid.Challenge.iterMorph.eq_2",
+          "statement": "\u2200 {\u03b1 : Type u_1} (f : \u03b1 \u2192 List \u03b1) (x : List \u03b1) (n : \u2115), XYXAvoid.Challenge.iterMorph f n.succ x = XYXAvoid.Challenge.applyMorph f (XYXAvoid.Challenge.iterMorph f n x)"
+        }
+      ]
+    },
+    {
+      "name": "XYXAvoid.Challenge.maskToDigraph",
+      "kind": "def",
+      "type": "XYXAvoid.Challenge.Mask4 \u2192 XYXAvoid.Challenge.LooplessDigraph (Fin 4)",
+      "value": "fun (m : XYXAvoid.Challenge.Mask4) =>\n  { adj := fun (u v : Fin 4) => u \u2260 v \u2227 XYXAvoid.Challenge.hasBit (\u2191m) (XYXAvoid.Challenge.idxOfArc u v) = true,\n    loopless := \u22ef }",
+      "value_typed": "fun (m : XYXAvoid.Challenge.Mask4) =>\n  { adj := fun (u v : Fin 4) => u \u2260 v \u2227 XYXAvoid.Challenge.hasBit (\u2191m : \u2115) (XYXAvoid.Challenge.idxOfArc u v) = true,\n    loopless := \u22ef }",
+      "equations": [
+        {
+          "name": "XYXAvoid.Challenge.maskToDigraph.eq_1",
+          "statement": "\u2200 (m : XYXAvoid.Challenge.Mask4), XYXAvoid.Challenge.maskToDigraph m = { adj := fun (u v : Fin 4) => u \u2260 v \u2227 XYXAvoid.Challenge.hasBit (\u2191m : \u2115) (XYXAvoid.Challenge.idxOfArc u v) = true, loopless := \u22ef }"
+        }
+      ]
+    },
+    {
+      "name": "XYXAvoid.Challenge.max5Graph",
+      "kind": "def",
+      "type": "Fin 5 \u2192 XYXAvoid.Challenge.LooplessDigraph (Fin 4)",
+      "value": "fun (j : Fin 5) => XYXAvoid.Challenge.maskToDigraph (XYXAvoid.Challenge.max5Masks j)"
+    },
+    {
+      "name": "XYXAvoid.Challenge.max5Masks",
+      "kind": "def",
+      "type": "Fin 5 \u2192 XYXAvoid.Challenge.Mask4",
+      "value": "fun (j : Fin 5) =>\n  match \u2191j with\n  | 0 => XYXAvoid.Challenge.M1_mask\n  | 1 => XYXAvoid.Challenge.M2_mask\n  | 2 => XYXAvoid.Challenge.M3_mask\n  | 3 => XYXAvoid.Challenge.M4_mask\n  | x => XYXAvoid.Challenge.M5_mask",
+      "value_typed": "fun (j : Fin 5) =>\n  match (\u2191j : \u2115) with\n  | 0 => XYXAvoid.Challenge.M1_mask\n  | 1 => XYXAvoid.Challenge.M2_mask\n  | 2 => XYXAvoid.Challenge.M3_mask\n  | 3 => XYXAvoid.Challenge.M4_mask\n  | x => XYXAvoid.Challenge.M5_mask"
+    },
+    {
+      "name": "XYXAvoid.Challenge.min7Graph",
+      "kind": "def",
+      "type": "Fin 7 \u2192 XYXAvoid.Challenge.LooplessDigraph (Fin 4)",
+      "value": "fun (i : Fin 7) => XYXAvoid.Challenge.maskToDigraph (XYXAvoid.Challenge.min7Masks i)"
+    },
+    {
+      "name": "XYXAvoid.Challenge.min7Masks",
+      "kind": "def",
+      "type": "Fin 7 \u2192 XYXAvoid.Challenge.Mask4",
+      "value": "fun (i : Fin 7) =>\n  match \u2191i with\n  | 0 => XYXAvoid.Challenge.S1_mask\n  | 1 => XYXAvoid.Challenge.G2_mask\n  | 2 => XYXAvoid.Challenge.G3_mask\n  | 3 => XYXAvoid.Challenge.G4_mask\n  | 4 => XYXAvoid.Challenge.G5_mask\n  | 5 => XYXAvoid.Challenge.G6_mask\n  | x => XYXAvoid.Challenge.S10_mask",
+      "value_typed": "fun (i : Fin 7) =>\n  match (\u2191i : \u2115) with\n  | 0 => XYXAvoid.Challenge.S1_mask\n  | 1 => XYXAvoid.Challenge.G2_mask\n  | 2 => XYXAvoid.Challenge.G3_mask\n  | 3 => XYXAvoid.Challenge.G4_mask\n  | 4 => XYXAvoid.Challenge.G5_mask\n  | 5 => XYXAvoid.Challenge.G6_mask\n  | x => XYXAvoid.Challenge.S10_mask"
+    },
+    {
+      "name": "XYXAvoid.Challenge.min7PairCompatible",
+      "kind": "def",
+      "type": "Fin 7 \u2192 Fin 7 \u2192 Prop",
+      "value": "fun (i j : Fin 7) =>\n  \u2203 (W : \u2115 \u2192 Bool),\n    XYXAvoid.Challenge.AvoidsDigraphInf (XYXAvoid.Challenge.min7Graph i) W \u2227\n      XYXAvoid.Challenge.AvoidsDigraphInf (XYXAvoid.Challenge.min7Graph j) W"
+    },
+    {
+      "name": "XYXAvoid.Challenge.mkPerm4",
+      "kind": "def",
+      "type": "Fin 4 \u2192 Fin 4 \u2192 Fin 4 \u2192 Fin 4 \u2192 Fin 4 \u2192 Fin 4",
+      "value": "fun (a b c d x : Fin 4) =>\n  match \u2191x with\n  | 0 => a\n  | 1 => b\n  | 2 => c\n  | x => d",
+      "value_typed": "fun (a b c d x : Fin 4) =>\n  match (\u2191x : \u2115) with\n  | 0 => a\n  | 1 => b\n  | 2 => c\n  | x => d"
+    },
+    {
+      "name": "XYXAvoid.Challenge.nar",
+      "kind": "def",
+      "type": "\u2115 \u2192 Fin 3",
+      "value": "fun (i : \u2115) => (XYXAvoid.Challenge.iterMorph XYXAvoid.Challenge.fNar i [0]).getD i 0"
+    },
+    {
+      "name": "XYXAvoid.Challenge.nonemptyClasses4",
+      "kind": "def",
+      "type": "Finset XYXAvoid.Challenge.Mask4",
+      "value": "{m \u2208 XYXAvoid.Challenge.allClasses4 | \u2191m \u2260 0}",
+      "value_typed": "{m \u2208 XYXAvoid.Challenge.allClasses4 | (\u2191m : \u2115) \u2260 0}"
+    },
+    {
+      "name": "XYXAvoid.Challenge.occMeasure",
+      "kind": "def",
+      "type": "{V : Type u_1} \u2192 {\u03b1 : Type u_2} \u2192 [Fintype V] \u2192 (V \u2192 List \u03b1) \u2192 \u2115",
+      "value": "fun {V : Type u_1} {\u03b1 : Type u_2} [Fintype V] (h : V \u2192 List \u03b1) => \u2211 v : V, (h v).length"
+    },
+    {
+      "name": "XYXAvoid.Challenge.packBits",
+      "kind": "def",
+      "type": "(Fin 12 \u2192 Bool) \u2192 \u2115",
+      "value": "fun (b : Fin 12 \u2192 Bool) =>\n  (((((((((((if b 0 = true then 1 else 0) + if b 1 = true then 2 else 0) + if b 2 = true then 4 else 0) +\n                    if b 3 = true then 8 else 0) +\n                  if b 4 = true then 16 else 0) +\n                if b 5 = true then 32 else 0) +\n              if b 6 = true then 64 else 0) +\n            if b 7 = true then 128 else 0) +\n          if b 8 = true then 256 else 0) +\n        if b 9 = true then 512 else 0) +\n      if b 10 = true then 1024 else 0) +\n    if b 11 = true then 2048 else 0",
+      "equations": [
+        {
+          "name": "XYXAvoid.Challenge.packBits.eq_1",
+          "statement": "\u2200 (b : Fin 12 \u2192 Bool), XYXAvoid.Challenge.packBits b = (((((((((((if b 0 = true then 1 else 0) + if b 1 = true then 2 else 0) + if b 2 = true then 4 else 0) + if b 3 = true then 8 else 0) + if b 4 = true then 16 else 0) + if b 5 = true then 32 else 0) + if b 6 = true then 64 else 0) + if b 7 = true then 128 else 0) + if b 8 = true then 256 else 0) + if b 9 = true then 512 else 0) + if b 10 = true then 1024 else 0) + if b 11 = true then 2048 else 0"
+        }
+      ]
+    },
+    {
+      "name": "XYXAvoid.Challenge.perm4Fun",
+      "kind": "def",
+      "type": "Fin 24 \u2192 Fin 4 \u2192 Fin 4",
+      "value": "fun (k : Fin 24) =>\n  match (motive := \u2115 \u2192 Fin 4 \u2192 Fin 4) \u2191k with\n  | 0 => XYXAvoid.Challenge.mkPerm4 0 1 2 3\n  | 1 => XYXAvoid.Challenge.mkPerm4 0 1 3 2\n  | 2 => XYXAvoid.Challenge.mkPerm4 0 2 1 3\n  | 3 => XYXAvoid.Challenge.mkPerm4 0 2 3 1\n  | 4 => XYXAvoid.Challenge.mkPerm4 0 3 1 2\n  | 5 => XYXAvoid.Challenge.mkPerm4 0 3 2 1\n  | 6 => XYXAvoid.Challenge.mkPerm4 1 0 2 3\n  | 7 => XYXAvoid.Challenge.mkPerm4 1 0 3 2\n  | 8 => XYXAvoid.Challenge.mkPerm4 1 2 0 3\n  | 9 => XYXAvoid.Challenge.mkPerm4 1 2 3 0\n  | 10 => XYXAvoid.Challenge.mkPerm4 1 3 0 2\n  | 11 => XYXAvoid.Challenge.mkPerm4 1 3 2 0\n  | 12 => XYXAvoid.Challenge.mkPerm4 2 0 1 3\n  | 13 => XYXAvoid.Challenge.mkPerm4 2 0 3 1\n  | 14 => XYXAvoid.Challenge.mkPerm4 2 1 0 3\n  | 15 => XYXAvoid.Challenge.mkPerm4 2 1 3 0\n  | 16 => XYXAvoid.Challenge.mkPerm4 2 3 0 1\n  | 17 => XYXAvoid.Challenge.mkPerm4 2 3 1 0\n  | 18 => XYXAvoid.Challenge.mkPerm4 3 0 1 2\n  | 19 => XYXAvoid.Challenge.mkPerm4 3 0 2 1\n  | 20 => XYXAvoid.Challenge.mkPerm4 3 1 0 2\n  | 21 => XYXAvoid.Challenge.mkPerm4 3 1 2 0\n  | 22 => XYXAvoid.Challenge.mkPerm4 3 2 0 1\n  | x => XYXAvoid.Challenge.mkPerm4 3 2 1 0",
+      "value_typed": "fun (k : Fin 24) =>\n  match (motive := \u2115 \u2192 Fin 4 \u2192 Fin 4) (\u2191k : \u2115) with\n  | 0 => XYXAvoid.Challenge.mkPerm4 0 1 2 3\n  | 1 => XYXAvoid.Challenge.mkPerm4 0 1 3 2\n  | 2 => XYXAvoid.Challenge.mkPerm4 0 2 1 3\n  | 3 => XYXAvoid.Challenge.mkPerm4 0 2 3 1\n  | 4 => XYXAvoid.Challenge.mkPerm4 0 3 1 2\n  | 5 => XYXAvoid.Challenge.mkPerm4 0 3 2 1\n  | 6 => XYXAvoid.Challenge.mkPerm4 1 0 2 3\n  | 7 => XYXAvoid.Challenge.mkPerm4 1 0 3 2\n  | 8 => XYXAvoid.Challenge.mkPerm4 1 2 0 3\n  | 9 => XYXAvoid.Challenge.mkPerm4 1 2 3 0\n  | 10 => XYXAvoid.Challenge.mkPerm4 1 3 0 2\n  | 11 => XYXAvoid.Challenge.mkPerm4 1 3 2 0\n  | 12 => XYXAvoid.Challenge.mkPerm4 2 0 1 3\n  | 13 => XYXAvoid.Challenge.mkPerm4 2 0 3 1\n  | 14 => XYXAvoid.Challenge.mkPerm4 2 1 0 3\n  | 15 => XYXAvoid.Challenge.mkPerm4 2 1 3 0\n  | 16 => XYXAvoid.Challenge.mkPerm4 2 3 0 1\n  | 17 => XYXAvoid.Challenge.mkPerm4 2 3 1 0\n  | 18 => XYXAvoid.Challenge.mkPerm4 3 0 1 2\n  | 19 => XYXAvoid.Challenge.mkPerm4 3 0 2 1\n  | 20 => XYXAvoid.Challenge.mkPerm4 3 1 0 2\n  | 21 => XYXAvoid.Challenge.mkPerm4 3 1 2 0\n  | 22 => XYXAvoid.Challenge.mkPerm4 3 2 0 1\n  | x => XYXAvoid.Challenge.mkPerm4 3 2 1 0"
+    },
+    {
+      "name": "XYXAvoid.Challenge.perm4InvIdx",
+      "kind": "def",
+      "type": "Fin 24 \u2192 Fin 24",
+      "value": "fun (k : Fin 24) =>\n  match \u2191k with\n  | 0 => 0\n  | 1 => 1\n  | 2 => 2\n  | 3 => 4\n  | 4 => 3\n  | 5 => 5\n  | 6 => 6\n  | 7 => 7\n  | 8 => 12\n  | 9 => 18\n  | 10 => 13\n  | 11 => 19\n  | 12 => 8\n  | 13 => 10\n  | 14 => 14\n  | 15 => 20\n  | 16 => 16\n  | 17 => 22\n  | 18 => 9\n  | 19 => 11\n  | 20 => 15\n  | 21 => 21\n  | 22 => 17\n  | x => 23",
+      "value_typed": "fun (k : Fin 24) =>\n  match (\u2191k : \u2115) with\n  | 0 => 0\n  | 1 => 1\n  | 2 => 2\n  | 3 => 4\n  | 4 => 3\n  | 5 => 5\n  | 6 => 6\n  | 7 => 7\n  | 8 => 12\n  | 9 => 18\n  | 10 => 13\n  | 11 => 19\n  | 12 => 8\n  | 13 => 10\n  | 14 => 14\n  | 15 => 20\n  | 16 => 16\n  | 17 => 22\n  | 18 => 9\n  | 19 => 11\n  | 20 => 15\n  | 21 => 21\n  | 22 => 17\n  | x => 23",
+      "equations": [
+        {
+          "name": "XYXAvoid.Challenge.perm4InvIdx.eq_1",
+          "statement": "\u2200 (k : Fin 24),\n  XYXAvoid.Challenge.perm4InvIdx k =\n    match (\u2191k : \u2115) with\n    | 0 => 0\n    | 1 => 1\n    | 2 => 2\n    | 3 => 4\n    | 4 => 3\n    | 5 => 5\n    | 6 => 6\n    | 7 => 7\n    | 8 => 12\n    | 9 => 18\n    | 10 => 13\n    | 11 => 19\n    | 12 => 8\n    | 13 => 10\n    | 14 => 14\n    | 15 => 20\n    | 16 => 16\n    | 17 => 22\n    | 18 => 9\n    | 19 => 11\n    | 20 => 15\n    | 21 => 21\n    | 22 => 17\n    | x => 23"
+        }
+      ]
+    },
+    {
+      "name": "XYXAvoid.Challenge.permArc",
+      "kind": "def",
+      "type": "Fin 24 \u2192 Fin 12 \u2192 Fin 12",
+      "value": "fun (k : Fin 24) (i : Fin 12) =>\n  have p := XYXAvoid.Challenge.arcOfIdx i;\n  XYXAvoid.Challenge.idxOfArc (XYXAvoid.Challenge.perm4Fun k p.1) (XYXAvoid.Challenge.perm4Fun k p.2)"
+    },
+    {
+      "name": "XYXAvoid.Challenge.permArcInv",
+      "kind": "def",
+      "type": "Fin 24 \u2192 Fin 12 \u2192 Fin 12",
+      "value": "fun (k : Fin 24) (j : Fin 12) => XYXAvoid.Challenge.permArc (XYXAvoid.Challenge.perm4InvIdx k) j"
+    },
+    {
+      "name": "XYXAvoid.Challenge.permMaskNat",
+      "kind": "def",
+      "type": "Fin 24 \u2192 \u2115 \u2192 \u2115",
+      "value": "fun (k : Fin 24) (m : \u2115) =>\n  XYXAvoid.Challenge.packBits fun (j : Fin 12) => XYXAvoid.Challenge.hasBit m (XYXAvoid.Challenge.permArcInv k j)"
+    },
+    {
+      "name": "XYXAvoid.Challenge.pow2",
+      "kind": "def",
+      "type": "Fin 12 \u2192 \u2115",
+      "value": "fun (i : Fin 12) =>\n  match \u2191i with\n  | 0 => 1\n  | 1 => 2\n  | 2 => 4\n  | 3 => 8\n  | 4 => 16\n  | 5 => 32\n  | 6 => 64\n  | 7 => 128\n  | 8 => 256\n  | 9 => 512\n  | 10 => 1024\n  | x => 2048",
+      "value_typed": "fun (i : Fin 12) =>\n  match (\u2191i : \u2115) with\n  | 0 => 1\n  | 1 => 2\n  | 2 => 4\n  | 3 => 8\n  | 4 => 16\n  | 5 => 32\n  | 6 => 64\n  | 7 => 128\n  | 8 => 256\n  | 9 => 512\n  | 10 => 1024\n  | x => 2048"
+    },
+    {
+      "name": "XYXAvoid.Challenge.prefixOf",
+      "kind": "def",
+      "type": "{\u03b1 : Type u_1} \u2192 (\u2115 \u2192 \u03b1) \u2192 \u2115 \u2192 List \u03b1",
+      "value": "fun {\u03b1 : Type u_1} (W : \u2115 \u2192 \u03b1) (n : \u2115) => List.ofFn fun (i : Fin n) => W \u2191i",
+      "value_typed": "fun {\u03b1 : Type u_1} (W : \u2115 \u2192 \u03b1) (n : \u2115) => List.ofFn fun (i : Fin n) => W (\u2191i : \u2115)"
+    },
+    {
+      "name": "XYXAvoid.Challenge.unavoidableClasses4",
+      "kind": "def",
+      "type": "Finset XYXAvoid.Challenge.Mask4",
+      "value": "{c \u2208 XYXAvoid.Challenge.nonemptyClasses4 | \u00acXYXAvoid.Challenge.isAboveMin7 c}"
+    }
+  ],
+  "footguns": [
+    {
+      "kind": "division_operator",
+      "declaration": "XYXAvoid.Challenge.hasBit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "XYXAvoid.Challenge.hasBit",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "target": "XYXAvoid",
+  "sources_sha256": "94c68c2d98f178365fd6c237b4150265554b76dafa30977088586b1e4f1d187c",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "A loopless 4-vertex directed graph `G` on `Fin 4` is 2-avoidable (`Avoidable2 G`) if and only if at least one of the 7 minimal 2-avoidable digraphs `min7Graph i` (`S1, G2, G3, G4, G5, G6, S10`, `i : Fin 7`) admits a vertex-bijective subgraph embedding (`DigraphEmb`) into `G`.",
+      "lean_theorem": "XYXAvoid.Challenge.four_var_classification_uncond",
+      "lean_statement_sha256": "8502d293bc3f6867775b852328c720167559c68aa1cc9902b1bc1df6f8eabdb3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "XYXAvoidSanity.four_var_classification_uncond_nonvacuous"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "Every loopless 4-vertex digraph mask `m : Mask4` with `arcCount m.val ≤ 8` is not 2-avoidable (`¬ Avoidable2 (maskToDigraph m)`).",
+      "lean_theorem": "XYXAvoid.Challenge.four_var_le8_unavoidable_uncond",
+      "lean_statement_sha256": "daef66cfac1636d59d41db89e621771d7e870e3baa341d7177c203746dbbb006",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "XYXAvoidSanity.four_var_le8_unavoidable_uncond_nonvacuous"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "Every 12-bit digraph mask `m : Mask4` satisfies `(isAboveMin7 m ∨ isBelowMax5 m) ∧ ¬ (isAboveMin7 m ∧ isBelowMax5 m)` — it lies above one of the 7 minimal avoidable masks or below one of the 5 maximal unavoidable masks, and never both.",
+      "lean_theorem": "XYXAvoid.Challenge.lem_mask_dichotomy_complete",
+      "lean_statement_sha256": "700f5a1ce9ed640a4aa65825fad1f56295436cffe9ec4cb1d6fbd68a7e5841bb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "XYXAvoidSanity.lem_mask_dichotomy_complete_nonvacuous"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "Up to `S_4` vertex relabeling (`canon4`), there are exactly `217` non-empty isomorphism classes (`nonemptyClasses4.card = 217`) and `218` total isomorphism classes (`allClasses4.card = 218`) of loopless 4-vertex digraphs.",
+      "lean_theorem": "XYXAvoid.Challenge.lem_card_classes_complete",
+      "lean_statement_sha256": "c71c2b768fccad3ae71bd95ac9fcc57cd03485865375ca0415583ee6f4b403d1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "Among the 217 non-empty `S_4` isomorphism classes, `avoidableClasses4.card = 12`, `unavoidableClasses4.card = 205`, and exactly `6` avoidable classes have `9` arcs; the same counts `12`, `205`, and `6` hold when filtering `nonemptyClasses4` directly by semantic `Avoidable2 (maskToDigraph c)`.",
+      "lean_theorem": "XYXAvoid.Challenge.lem_card_avoidable_complete",
+      "lean_statement_sha256": "048a6ea23379fdf29a773a655e736861510fcca06931dfa520993793e5079cdb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "For any finite vertex type `V`, alphabet `α`, state type `State`, loopless digraph `G`, infinite word `W`, measure `freeVars : State → ℕ`, satisfaction relation `Sat : State → ℕ → Prop`, certificate set `Cert`, and initial state `s₀ ∈ Cert`, if every occurrence assignment `h` of `G` in `W` satisfies `Sat s₀ (occMeasure h)` and every `s ∈ Cert` with `Sat s μ` descends in lexicographic `(freeVars s, μ)` to another state `s' ∈ Cert`, then `W` avoids `G` (`AvoidsDigraphInf G W`).",
+      "lean_theorem": "XYXAvoid.Challenge.freeze_or_desub_soundness",
+      "lean_statement_sha256": "6bafe85dd09c24b410190f6241b2bbe7851cc259b837035ce0475968ea7f773a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "XYXAvoidSanity.freeze_or_desub_soundness_nonvacuous"
+    },
+    {
+      "claim_id": "C7",
+      "informal_statement": "None of the 5 maximal boundary digraphs `max5Graph j` (`M1..M5`, `j : Fin 5`) is 2-avoidable, and the 13 explicit avoidance pairs hold: `W_alpha` avoids `S1, G2, G3, G4, G6`; `W_beta` avoids `G4, G5, G6`; `W_gamma` avoids `S1, G6, S10`; and `W_sigma` avoids `S1, S10`.",
+      "lean_theorem": "XYXAvoid.Challenge.prop_boundary_certs_uncond",
+      "lean_statement_sha256": "c44ba5319a0d7428796f35d7cd2d7a34c893b980b84016822c0465ceb21f0734",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C8",
+      "informal_statement": "No infinite binary word avoids all 7 minimal classes simultaneously; the exact pair-compatibility predicate `min7PairCompatible i j` holds iff `(i, j)` is not one of the 7 incompatible unordered pairs `{0, 4}, {1, 4}, {2, 4}, {4, 6}, {2, 6}, {3, 6}, {1, 6}`; the 3 words `W_alpha, W_beta, W_gamma` cover all 7 minimal classes; and no 2 infinite binary words suffice to cover all 7 minimal classes.",
+      "lean_theorem": "XYXAvoid.Challenge.prop_joint_avoidance_uncond",
+      "lean_statement_sha256": "7203accffdd78eaaee7ad5ca446a2c592c50170738c45b61820dcf741e10110d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "XYXAvoid.Challenge.hasBit",
+      "justification": "hasBit m i = (m / pow2 i) % 2 == 1 uses Nat floor division. pow2 i is a 12-way match returning 1,2,...,2048 = 2^i for i = 0..11 (the catch-all branch is reached only at i = 11), so the divisor is never 0 and m / 2^i is the right shift by i. Truncation is the intended semantics. Affirmative and negative tests in Sanity.lean (hasBit 1 0 = true, hasBit 0 0 != true) agree, and independent enumeration of all 4096 masks matches the bit semantics used throughout."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "XYXAvoid.Challenge.hasBit",
+      "justification": "The % 2 in hasBit is Nat modulo by the literal 2 (never 0), extracting the least significant bit of m / 2^i, so the result is exactly bit i of m. For m >= 4096 higher bits are simply ignored, but every call site passes m.val for m : Mask4 (< 4096) or a packBits value (< 4096), so there is no wraparound or out-of-range effect on any compared statement."
+    }
+  ]
+}
