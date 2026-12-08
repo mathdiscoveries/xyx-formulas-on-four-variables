@@ -29,6 +29,6 @@ Lean 4 (`v4.35.0`) and Mathlib library behind the four-variable `xyx`-formula cl
 | `FourVariables.lean` | The 8 compared theorems (Theorem 1, Corollary 2, Proposition 3, Lemmas 4 to 6, Propositions 7 and 8 of the paper). |
 | `ChallengeBridge.lean` | Bridges the 8 compared theorems from `FourVariables.lean` to the standalone Mathlib-only `Challenge.lean` surface, re-exported by `Solution.lean`. |
 | `FewestFragments.lean` | The minimum-fragment threshold, assembled from a smaller import closure that omits the Narayana and pair modules. |
-| `Verify.lean` | `#print axioms` audit covering all 635 public declarations across the full `XYXAvoid` library. |
+| `Verify.lean` | `#print axioms` audit covering the 635 public theorems and lemmas explicitly listed in `Verify.lean` across the `XYXAvoid` library. |
 
 Every declaration depends only on subsets of `[propext, Classical.choice, Quot.sound]`, with zero `sorry` and zero `native_decide`.

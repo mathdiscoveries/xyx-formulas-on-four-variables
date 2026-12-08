@@ -57,11 +57,12 @@ related_formalizations: []
 
 status:
   scope: >-
-    All 8 compared theorems in comparator.json and all 635 public declarations checked by
-    XYXAvoid/Verify.lean (204 Lean source files) compile under
-    leanprover/lean4:v4.35.0 with Mathlib, with zero sorry, zero native_decide, and only the
-    standard axioms [propext, Classical.choice, Quot.sound]. sorry_count does not count the
-    sorry bodies of the statements in Challenge.lean, which Solution.lean proves.
+    All 8 compared theorems in comparator.json and the 635 public theorems and lemmas explicitly
+    listed in XYXAvoid/Verify.lean (204 Lean source files) compile under
+    leanprover/lean4:v4.35.0 with Mathlib, with zero sorry in Solution.lean and the audited
+    library, zero native_decide, and only the standard axioms [propext, Classical.choice,
+    Quot.sound]. Challenge.lean intentionally holds the 8 Palomar Comparator specification
+    sorry placeholders, which Solution.lean proves.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -71,14 +72,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "The four variables are the vertices Fin 4, and a loopless digraph on them is encoded by a 12-bit mask over the 12 ordered pairs of distinct vertices (Mask4 = Fin 4096); isomorphism classes are S_4-orbit minima of masks. Formulas are read as loopless (no fragment XXX), as the paper states. Infinite words are functions from the natural numbers, and the binary alphabet is Bool."
@@ -87,7 +88,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via XYXAvoid/Verify.lean (635/635 declarations, zero sorry, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. An automated statement-fidelity assessment, run by an AI system other than the one that wrote the formalization, compared each of the 8 compared theorem statements with its statement in the companion paper and recorded the verdict exact for all 8; the record is kept with the companion paper. No human mathematician has yet refereed the proof."
+  notes: "Checked locally via XYXAvoid/Verify.lean (635 public theorems and lemmas explicitly listed in Verify.lean, zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean holds the 8 intentional Palomar Comparator specification sorry placeholders). Independent Palomar Comparator mechanical replay and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 8 formal Lean theorem statements against their informal mathematical statements; the pinned XYXAvoid/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "XYXAvoid"
