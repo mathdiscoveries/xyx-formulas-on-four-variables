@@ -12,18 +12,18 @@
     },
     {
       "path": "XYXAvoid/fidelity.json",
-      "source_sha256": "37985566eea4012b2122c695130c2c0332e9e80aaf012b4922fe73a5f2821482",
+      "source_sha256": "8a3c80e14338af981fe3cee7c3ed5a315e93712489393f5bd60ab72655c1ad0b",
       "source_lines": 114,
-      "reader_sha256": "a20db60e42b22de58085d372b28890c7ecd983d2c939c9e40d0bf7a58edaf579",
+      "reader_sha256": "827c73a944c17d69b98074e7336c7c8f8db831f43357c9969043a8724e25afdb",
       "reader_lines": 91,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "XYXAvoid/receipt.json",
-      "source_sha256": "9610a969072d7e710620aad602ec640f0d40bbe1a57cad72a2a8e8c5164dc56a",
-      "source_lines": 9375,
-      "reader_sha256": "55cd7119ec0f03920138b66bcf63a1d9af3bc58015a7253ff7a03d17e33114c5",
-      "reader_lines": 9100,
+      "source_sha256": "16aea5fd7a1aabab6eb67eea954f50bcf5e6c1f4539547992af64b087feb052f",
+      "source_lines": 9378,
+      "reader_sha256": "c7627d9bfebc175af08b2469e3155bbc3a65e60ffd661ce3899eeb3aab88d45c",
+      "reader_lines": 9101,
       "summary": "standalone reader metadata export"
     }
   ]

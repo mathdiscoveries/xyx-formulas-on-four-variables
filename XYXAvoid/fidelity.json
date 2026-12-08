@@ -80,12 +80,12 @@
     {
       "kind": "division_operator",
       "declaration": "XYXAvoid.Challenge.hasBit",
-      "justification": "hasBit m i = (m / pow2 i) % 2 == 1 uses Nat floor division. pow2 i is a 12-way match returning 1,2,...,2048 = 2^i for i = 0..11 (the catch-all branch is reached only at i = 11), so the divisor is never 0 and m / 2^i is the right shift by i. Truncation is the intended semantics. Affirmative and negative tests in Sanity.lean (hasBit 1 0 = true, hasBit 0 0 != true) agree, and independent enumeration of all 4096 masks matches the bit semantics used throughout."
+      "justification": "hasBit m i = (m / pow2 i) % 2 == 1 uses Nat floor division. pow2 i is a 12-way match returning 1,2,...,2048 = 2^i for i = 0..11 (the catch-all branch is reached only at i = 11), so the divisor is never 0 and m / 2^i is the right shift by i. Truncation is the intended semantics. Affirmative and negative tests in Sanity.lean (hasBit 1 0 = true, hasBit 0 0 != true) and the included Lean proofs establish the bit semantics used throughout."
     },
     {
       "kind": "modulo_operator",
       "declaration": "XYXAvoid.Challenge.hasBit",
-      "justification": "The % 2 in hasBit is Nat modulo by the literal 2 (never 0), extracting the least significant bit of m / 2^i, so the result is exactly bit i of m. For m >= 4096 higher bits are simply ignored, but every call site passes m.val for m : Mask4 (< 4096) or a packBits value (< 4096), so there is no wraparound or out-of-range effect on any compared statement."
+      "justification": "The % 2 in hasBit is Nat modulo by the literal 2 (never 0), extracting the least significant bit of m / 2^i, so the result is exactly bit i of m for every natural number m. hasBit reads only positions 0 through 11, and every Mask4 value is below 4096, so there is no wraparound or out-of-range effect on any compared statement."
     }
   ]
 }
