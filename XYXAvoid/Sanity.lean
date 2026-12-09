@@ -13,8 +13,11 @@ import Mathlib.Tactic
 # Sanity and Non-Vacuity Calibration Suite for `XYXAvoid`
 
 Pure-kernel non-vacuity witnesses for all 4 quantified compared theorems and
-affirmative/negative definition calibration tests for every public definition in
-`Challenge.lean` (zero `sorry`, zero warnings, standard axioms only).
+affirmative/negative definition calibration tests for every public definition
+stated in `Challenge.lean`. `Challenge.lean` itself keeps its 8 intentional
+Palomar Comparator specification `sorry` placeholders, which `Solution.lean`
+proves. This sanity suite and the library modules it imports, including
+`XYXAvoid.ChallengeBridge`, contain zero `sorry` and use standard axioms only.
 -/
 
 @[expose] public section

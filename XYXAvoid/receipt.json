@@ -55,7 +55,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "XYXAvoid/Sanity.lean",
   "source_files": 205,
-  "sources_sha256": "94c68c2d98f178365fd6c237b4150265554b76dafa30977088586b1e4f1d187c",
+  "sources_sha256": "31e9fc9a354355f9e6fb6bc04c53acb68e71d01f57e3f025e1cb8a690d9044a1",
   "per_file_sha256": {
     "XYXAvoid.lean": "a32ab020d57067f439878a212ff043da67b95bb8bfd1d335e0d1c14418acac69",
     "XYXAvoid/Basic.lean": "41109cedd6178958253cc0536abbf9a23234ee28f64e9f7cd19ba85dab45dad1",
@@ -258,7 +258,7 @@
     "XYXAvoid/MaxLeanSigmaS1Tbl.lean": "fe961e893b1bf534e37a9a50a87c8fd1d3f055235e2f861a41cb77993064d66b",
     "XYXAvoid/MaxLeanUnavoidBase.lean": "73c8e9a6cd58d1420b5514cc36bf6716b87c801fde24765b2f619e6dc36aa2bb",
     "XYXAvoid/Morphisms.lean": "7e80ab42b3c64a138e4c7674529ab728ef64c4abe16d792d79b9833bb973bb23",
-    "XYXAvoid/Sanity.lean": "2cb855f4ea51c14ed6877b2b4990336692983e3ecf90c3985664f6790e2c6d36",
+    "XYXAvoid/Sanity.lean": "66dcc3e8514abffa151c3ece05a371bfe21e75c375a9787586f09c4783cbbea0",
     "XYXAvoid/Tournaments.lean": "48591a9f4aeff1c0f605f44c37d5838b71136f07d502743a8dc39a7451e25cf4",
     "XYXAvoid/Verify.lean": "a6b7d6599dad5a2867ecb25029f0e5df0eebef5da0a1bba85c69a92bdf790504",
     "XYXAvoid/VerifyFourVariables.lean": "7fbc515ad84dd5adca2a8b018efd8f0b81fcdbd2a9e02989d97b2aef6f4504f4"

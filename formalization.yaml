@@ -58,11 +58,12 @@ related_formalizations: []
 status:
   scope: >-
     All 8 compared theorems in comparator.json and the 635 public theorems and lemmas explicitly
-    listed in XYXAvoid/Verify.lean (204 Lean source files) compile under
+    listed in XYXAvoid/Verify.lean (205 audited XYXAvoid source files) compile under
     leanprover/lean4:v4.35.0 with Mathlib, with zero sorry in Solution.lean and the audited
     library, zero native_decide, and only the standard axioms [propext, Classical.choice,
     Quot.sound]. Challenge.lean intentionally holds the 8 Palomar Comparator specification
-    sorry placeholders, which Solution.lean proves.
+    sorry placeholders, which Solution.lean proves. The package ships 207 .lean files:
+    these 205 plus Challenge.lean and Solution.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

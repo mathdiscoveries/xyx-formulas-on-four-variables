@@ -9,7 +9,7 @@ Lean 4 (`v4.35.0`) and Mathlib library behind the four-variable `xyx`-formula cl
 | `Basic.lean` | Factors of finite and infinite words, `xyx`-formula occurrences of a loopless digraph (`OccursDigraph`, `OccursDigraphInf`, `AvoidsDigraphInf`, `Avoidable2`), digraph homomorphisms and embeddings, and monotonicity of 2-avoidability under them (Ochem and Rosenfeld, Lemma 18). |
 | `Morphisms.lean` | Prolongable morphisms and their fixed points (`applyMorph`, `iterMorph`, `fixedPoint`), and the morphic words `b5`, `U`, `nar`, `W_alpha`, `W_beta`, `W_gamma`. |
 | `Census.lean` | The 12-bit encoding `Mask4 := Fin 4096` of loopless digraphs on `Fin 4`, the `S_4` action and canonical forms, the 217 non-empty isomorphism classes, the 7 minimal digraphs `min7Graph` and the 5 maximal digraphs `max5Graph`. |
-| `Descent.lean` | Prefix and suffix code injectivity, unique decipherability on factors, and well-founded descent soundness, including the two-move lexicographic descent `freeze_or_desub_soundness` (Lemma 6 of the paper). |
+| `Descent.lean` | Prefix and suffix code injectivity, unique decipherability on factors, and well-founded descent soundness, including the general two-move lexicographic descent `freeze_or_desub_soundness` (Lemma 6 of the paper). The concrete certificates in `MaxLeanNar*.lean` and `MaxLeanSigma*.lean` carry their own soundness arguments and do not apply it. |
 | `Tournaments.lean` | Binary decision trees showing that every binary word of length 17 contains the transitive tournament `TT 3` and the 3-cycle `C3`, with length-16 avoiding witnesses. |
 
 ## Kernel certificates
@@ -30,5 +30,7 @@ Lean 4 (`v4.35.0`) and Mathlib library behind the four-variable `xyx`-formula cl
 | `ChallengeBridge.lean` | Bridges the 8 compared theorems from `FourVariables.lean` to the standalone Mathlib-only `Challenge.lean` surface, re-exported by `Solution.lean`. |
 | `FewestFragments.lean` | The minimum-fragment threshold, assembled from a smaller import closure that omits the Narayana and pair modules. |
 | `Verify.lean` | `#print axioms` audit covering the 635 public theorems and lemmas explicitly listed in `Verify.lean` across the `XYXAvoid` library. |
+| `VerifyFourVariables.lean` | Narrower `#print axioms` audit of 626 declarations, importing only `FourVariables.lean`. Every one of them is also listed in `Verify.lean`, which adds the 8 compared theorems of `ChallengeBridge.lean` and `sigmaS1P5_t1_exists`; `Verify.lean` is the full audit entrypoint. |
+| `Sanity.lean` | 118 sanity theorems, built separately with `lake build XYXAvoid.Sanity`: non-vacuity witnesses for the 4 quantified compared theorems, and positive and negative calibration tests for the definitions in `Challenge.lean`. |
 
 Every declaration depends only on subsets of `[propext, Classical.choice, Quot.sound]`, with zero `sorry` and zero `native_decide`.

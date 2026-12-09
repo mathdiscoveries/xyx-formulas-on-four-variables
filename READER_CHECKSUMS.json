@@ -1,28 +1,37 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
       "path": "README.md",
-      "source_sha256": "d9954b6e43a27242997a6f8e0302b01c7c6b68bcdda6994df08b2b521500c969",
-      "source_lines": 37,
-      "reader_sha256": "9fd8f2def09b630206c2af0ccbc0504b85837798a687a8481b9359854245828b",
-      "reader_lines": 39,
+      "source_sha256": "b5571c71cd449bbbb278c230e7950ec403c2857107c8e0c69cf238b1c5782cd8",
+      "source_lines": 41,
+      "reader_sha256": "e812cd362ca15906e4c35c6408f729db5fbe7bc83dc83517e19c69e5536ad6a5",
+      "reader_lines": 43,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "XYXAvoid/Sanity.lean",
+      "source_sha256": "66dcc3e8514abffa151c3ece05a371bfe21e75c375a9787586f09c4783cbbea0",
+      "source_lines": 301,
+      "reader_sha256": "66dcc3e8514abffa151c3ece05a371bfe21e75c375a9787586f09c4783cbbea0",
+      "reader_lines": 301,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2cb855f4ea51c14ed6877b2b4990336692983e3ecf90c3985664f6790e2c6d36"
     },
     {
       "path": "XYXAvoid/fidelity.json",
       "source_sha256": "8a3c80e14338af981fe3cee7c3ed5a315e93712489393f5bd60ab72655c1ad0b",
       "source_lines": 114,
-      "reader_sha256": "827c73a944c17d69b98074e7336c7c8f8db831f43357c9969043a8724e25afdb",
-      "reader_lines": 91,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "ff914a411209fee9537f76e5dc24b97cac4b96b253e26f6122c03e80b97f873d",
+      "reader_lines": 92,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "XYXAvoid/receipt.json",
-      "source_sha256": "16aea5fd7a1aabab6eb67eea954f50bcf5e6c1f4539547992af64b087feb052f",
-      "source_lines": 9378,
-      "reader_sha256": "c7627d9bfebc175af08b2469e3155bbc3a65e60ffd661ce3899eeb3aab88d45c",
+      "source_sha256": "6cbc2c259d16b5b6725ef130382c4fdfd65bfe9533b47da0a075b482fe4fb3de",
+      "source_lines": 9384,
+      "reader_sha256": "16013bfe7d336f77573603e3a0b0d18b87584646d093add78bacb02342c89bc8",
       "reader_lines": 9101,
       "summary": "standalone reader metadata export"
     }

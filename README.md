@@ -17,7 +17,7 @@ An $xyx$-formula of a loopless digraph $G$ assigns the fragment $XYX$ to each ar
 3. **Proposition 3** (`lem_mask_dichotomy_complete`): every 12-bit mask lies above one of the 7 minimal digraphs or below one of the 5 maximal digraphs $M_1, \dots, M_5$, and never both.
 4. **Lemma 4** (`lem_card_classes_complete`): 217 non-empty and 218 total isomorphism classes.
 5. **Lemma 5** (`lem_card_avoidable_complete`): 12 classes are 2-avoidable (6 of them with 9 arcs) and 205 are not.
-6. **Lemma 6** (`freeze_or_desub_soundness`): soundness of the two-move lexicographic descent used to certify avoidance.
+6. **Lemma 6** (`freeze_or_desub_soundness`): general soundness of the two-move (freeze or desubstitute) descent, by lexicographic induction on (free-variable count, occurrence measure). The concrete avoidance certificates of Proposition 7 do not apply this theorem; each has its own soundness argument. The Narayana-image certificates go through `nar_table_unsat_of_cert` (strong induction on the variable length, in `XYXAvoid/MaxLeanNarBase.lean`). The fixed-point certificates use lexicographic induction on `(stateMeasure, freeCount)` (in `XYXAvoid/MaxLeanSigmaBase.lean`).
 7. **Proposition 7** (`prop_boundary_certs_uncond`): $M_1, \dots, M_5$ are not 2-avoidable; the three Narayana images $\alpha(\mathrm{nar})$, $\beta(\mathrm{nar})$, $\gamma(\mathrm{nar})$ avoid their 11 assigned minimal digraphs, and the fixed point of $0 \mapsto 001011$, $1 \mapsto 0011001$ avoids $S_1$ and $S_{10}$.
 8. **Proposition 8** (`prop_joint_avoidance_uncond`): no binary word avoids all 7 minimal classes, exactly 7 of the 21 pairs are jointly unavoidable, and 3 binary words are necessary and sufficient to cover all 7 classes.
 
@@ -28,12 +28,16 @@ An $xyx$-formula of a loopless digraph $G$ assigns the fragment $XYX$ to each ar
 ```sh
 lake build Challenge Solution XYXAvoid.Verify
 lake env lean XYXAvoid/Verify.lean
+lake build XYXAvoid.Sanity
+lake comparator --inadvisably-no-sandbox --config comparator.json
 ```
 
 All 635 declarations in `XYXAvoid/Verify.lean` depend only on subsets of `[propext, Classical.choice, Quot.sound]`.
+
+`XYXAvoid/Sanity.lean` is built separately: its 118 theorems are non-vacuity witnesses for the 4 quantified compared theorems, plus positive and negative calibration tests for the definitions in `Challenge.lean`. The last command replays the Palomar Comparator check of `Solution.lean` against `Challenge.lean` for the 8 theorems listed in `comparator.json`; it needs the Palomar Comparator tool installed locally. Independent Palomar Comparator verification takes place in the Palomar submission pipeline after submission.
 
 ## Prior work
 
 - **Pascal Ochem and Matthieu Rosenfeld**, *"Avoidability of palindrome patterns"*, Electronic Journal of Combinatorics 28(1) (2021), #P1.4 (`https://doi.org/10.37236/9593`, arXiv:2005.05505): introduces $xyx$-formulas and their digraphs (Section 5), proves the complete 12-arc digraph on 4 vertices 2-avoidable (Theorem 23), and asks for fewer fragments (Section 7).
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `source_sha256` records reader-copy edits, and `dossier_sha256` records Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts are reissued on each recertification, so their digests can differ from the printed ones.

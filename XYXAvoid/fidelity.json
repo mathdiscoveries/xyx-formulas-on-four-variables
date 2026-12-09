@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "XYXAvoid",
-  "sources_sha256": "94c68c2d98f178365fd6c237b4150265554b76dafa30977088586b1e4f1d187c",
+  "sources_sha256": "31e9fc9a354355f9e6fb6bc04c53acb68e71d01f57e3f025e1cb8a690d9044a1",
   "claims": [
     {
       "claim_id": "C1",
@@ -87,5 +87,6 @@
       "declaration": "XYXAvoid.Challenge.hasBit",
       "justification": "The % 2 in hasBit is Nat modulo by the literal 2 (never 0), extracting the least significant bit of m / 2^i, so the result is exactly bit i of m for every natural number m. hasBit reads only positions 0 through 11, and every Mask4 value is below 4096, so there is no wraparound or out-of-range effect on any compared statement."
     }
-  ]
+  ],
+  "shipped_source_files": 205
 }
