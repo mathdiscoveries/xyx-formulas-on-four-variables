@@ -10,8 +10,10 @@ public import XYXAvoid
 /-!
 # Axiom Verification Audit for `XYXAvoid`
 
-Prints the Lean 4 kernel axioms used by every public theorem and lemma across
+Prints the Lean 4 kernel axioms used by each explicitly listed public theorem and lemma across
 `Basic.lean`, `Morphisms.lean`, `Census.lean`, `Descent.lean`, and `Tournaments.lean`.
+Compiler-generated auxiliary theorems (such as `*.eq_1`, `*.eq_def`, `*.congr_simp`)
+are not separately queried.
 A clean audit must show ONLY Lean's three standard logical axioms
 (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`,
 `Lean.trustCompiler`, or any custom axiom.

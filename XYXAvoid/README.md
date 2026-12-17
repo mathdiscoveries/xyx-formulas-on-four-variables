@@ -31,6 +31,6 @@ Lean 4 (`v4.35.0`) and Mathlib library behind the four-variable `xyx`-formula cl
 | `FewestFragments.lean` | The minimum-fragment threshold, assembled from a smaller import closure that omits the Narayana and pair modules. |
 | `Verify.lean` | `#print axioms` audit covering the 635 public theorems and lemmas explicitly listed in `Verify.lean` across the `XYXAvoid` library. |
 | `VerifyFourVariables.lean` | Narrower `#print axioms` audit of 626 declarations, importing only `FourVariables.lean`. Every one of them is also listed in `Verify.lean`, which adds the 8 compared theorems of `ChallengeBridge.lean` and `sigmaS1P5_t1_exists`; `Verify.lean` is the full audit entrypoint. |
-| `Sanity.lean` | 118 sanity theorems, built separately with `lake build XYXAvoid.Sanity`: non-vacuity witnesses for the 4 quantified compared theorems, and positive and negative calibration tests for the definitions in `Challenge.lean`. |
+| `Sanity.lean` | 118 sanity theorems, built separately with `lake build XYXAvoid.Sanity`: hypothesis-satisfiability witnesses for the 4 quantified compared theorems, and positive and negative calibration tests for the definitions in `Challenge.lean`. |
 
 Every declaration depends only on subsets of `[propext, Classical.choice, Quot.sound]`, with zero `sorry` and zero `native_decide`.

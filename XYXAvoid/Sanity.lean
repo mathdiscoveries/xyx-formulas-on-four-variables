@@ -12,7 +12,7 @@ import Mathlib.Tactic
 /-!
 # Sanity and Non-Vacuity Calibration Suite for `XYXAvoid`
 
-Pure-kernel non-vacuity witnesses for all 4 quantified compared theorems and
+Pure-kernel hypothesis-satisfiability / binder-inhabitation witnesses for all 4 quantified compared theorems and
 affirmative/negative definition calibration tests for every public definition
 stated in `Challenge.lean`. `Challenge.lean` itself keeps its 8 intentional
 Palomar Comparator specification `sorry` placeholders, which `Solution.lean`
@@ -26,7 +26,7 @@ namespace XYXAvoidSanity
 
 open XYXAvoid.Challenge
 
-/-! ### Non-Vacuity Witnesses for All 4 Quantified Compared Theorems -/
+/-! ### Hypothesis-Satisfiability / Binder-Inhabitation Witnesses for All 4 Quantified Compared Theorems -/
 
 theorem four_var_classification_uncond_nonvacuous :
     ∃ (_G : LooplessDigraph (Fin 4)), True :=
