@@ -52,6 +52,16 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Read in full. Introduces xyx-formulas and their digraphs (Section 5), proves the complete 12-arc digraph on 4 vertices 2-avoidable (Theorem 23), and asks for fewer fragments (Section 7)."
+  - title: "More characterizations of morphic words"
+    authors:
+      - "Golnaz Badkobeh"
+      - "Pascal Ochem"
+    id: "https://arxiv.org/abs/2312.10757"
+    type: paper
+    location: "arXiv:2312.10757 (2023)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full. Recalls two formulas that polynomially many binary words avoid although infinitely many factor sets occur, which is why the rigidity conjecture of the paper is kept as a conjecture."
 
 related_formalizations: []
 
