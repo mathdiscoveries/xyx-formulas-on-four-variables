@@ -5,10 +5,6 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/compute.py` | Exact replay of the numbers that the four-variable xyx-formula paper takes from here. | Sections 1, 2, 3, 4, 7 | 17 s |
-| `paper/figures/make_boundary_digraphs.py` | Render all 7 minimal 2-avoidable and 5 maximal unavoidable 4-vertex digraphs (300 DPI). | not named in the text | 2 s |
-| `paper/figures/make_discovery_architecture.py` | Render Section 1 Discovery & Proof Architecture schematic (300 DPI) for Draft 4. | not named in the text | 1 s |
-| `paper/figures/make_hero_xyx_formulas_on_four_variables.py` | Render the 3-panel panoramic Page-1 hero figure for xyx-formulas-on-four-variables. | not named in the text | 1 s |
-| `paper/figures/make_trees_and_narayana.py` | Render exhaustive death-tree profiles (M1..M5 + joint 7) and compatibility clique cover (300 DPI). | not named in the text | 1 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -17,8 +13,8 @@ The paper's list of its claims ties no statement to a program.
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and matplotlib, numpy.
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+They need Python 3 and no other package.
 
 These files belong to the edition 2026-12-25-v9 of the paper.
 
