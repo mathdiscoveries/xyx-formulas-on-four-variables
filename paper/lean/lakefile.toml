@@ -1,0 +1,315 @@
+name = "deepcollatz"
+version = "0.1.0"
+defaultTargets = ["DeepCollatz", "Ouroboros"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "DeepCollatz"
+
+[[lean_lib]]
+name = "Ouroboros"
+
+[[lean_lib]]
+name = "SpspPsi20"
+
+[[lean_lib]]
+name = "CarmichaelTotient"
+
+[[lean_lib]]
+name = "Giuga"
+
+[[lean_lib]]
+name = "FibSumPerm"
+
+[[lean_lib]]
+name = "LychrelBase6"
+
+[[lean_lib]]
+name = "MatroidReconst"
+
+[[lean_lib]]
+name = "PatternPoset"
+
+[[lean_lib]]
+name = "TwoMirrors"
+
+[[lean_lib]]
+name = "RadoNu"
+
+[[lean_lib]]
+name = "Hypercube"
+
+[[lean_lib]]
+name = "RunGameZ"
+
+[[lean_lib]]
+name = "XYXAvoid"
+
+[[lean_lib]]
+name = "BurcroffAntipower"
+
+[[lean_lib]]
+name = "StrongDirac"
+
+[[lean_lib]]
+name = "CheeseCutM"
+
+[[lean_lib]]
+name = "CongruentNumbers"
+
+[[lean_lib]]
+name = "SophieGermainBrun"
+
+[[lean_lib]]
+name = "CheeseCut4D"
+
+[[lean_lib]]
+name = "TournamentEdgeColor"
+
+[[lean_lib]]
+name = "LazebnikUstimenko"
+
+[[lean_lib]]
+name = "BadkobehOchemB5"
+
+[[lean_lib]]
+name = "DominoLefschetz"
+
+[[lean_lib]]
+name = "TuzaBound"
+
+[[lean_lib]]
+name = "ErdosMatching5"
+
+[[lean_lib]]
+name = "LychrelBase10NoGo"
+
+[[lean_lib]]
+name = "SingmasterMultiplicity"
+
+[[lean_lib]]
+name = "CappedRedBlack"
+
+[[lean_lib]]
+name = "ConsecutiveComposites"
+
+[[lean_lib]]
+name = "ErdosFaberLovasz"
+
+[[lean_lib]]
+name = "ErdosMollinWalsh"
+
+[[lean_lib]]
+name = "PosetBalance"
+
+[[lean_lib]]
+name = "ConwayThrackle"
+
+[[lean_lib]]
+name = "ChowRobbins"
+
+[[lean_lib]]
+name = "InversionCriticalM3"
+
+[[lean_lib]]
+name = "RoteFibonacciReversal"
+globs = ["RoteFibonacciReversal", "RoteFibonacciReversal.+"]
+
+[[lean_lib]]
+name = "CollatzTwoWindow"
+
+[[lean_lib]]
+name = "TriangleFreeCodeCap"
+globs = ["TriangleFreeCodeCap", "TriangleFreeCodeCap.+"]
+
+[[lean_lib]]
+name = "OuroborosTwoWindow"
+
+[[lean_lib]]
+name = "OuroborosAvoidFive"
+
+[[lean_lib]]
+name = "LastDigitBases"
+
+[[lean_lib]]
+name = "CollatzBarriers"
+
+[[lean_lib]]
+name = "FenceLexCounterexample"
+globs = ["FenceLexCounterexample", "FenceLexCounterexample.+"]
+
+[[lean_lib]]
+name = "OptionPricingMSARJ"
+
+[[lean_lib]]
+name = "LovaszVT"
+
+[[lean_lib]]
+name = "VizingTotal"
+
+[[lean_lib]]
+name = "HadwigerNelson"
+
+[[lean_lib]]
+name = "ChvatalToughness"
+
+[[lean_lib]]
+name = "CernyAutomata"
+
+[[lean_lib]]
+name = "SylverCoinage"
+
+[[lean_lib]]
+name = "OuroborosNaturalDensity"
+
+[[lean_lib]]
+name = "CaraianiSemigroup"
+
+[[lean_lib]]
+name = "SeymourSNC"
+
+[[lean_lib]]
+name = "HartsfieldAntimagic"
+
+[[lean_lib]]
+name = "ProlificPermutations"
+
+[[lean_lib]]
+name = "MooreGraph57"
+
+[[lean_lib]]
+name = "FranklUnionClosed"
+
+[[lean_lib]]
+name = "SendovGap"
+
+[[lean_lib]]
+name = "GrimmBijection"
+
+[[lean_lib]]
+name = "BalancedRepetitionThreshold"
+
+[[lean_lib]]
+name = "MarkovUnicity"
+
+[[lean_lib]]
+name = "RyserTransversals"
+
+[[lean_lib]]
+name = "EwTableauxEulerian"
+
+[[lean_lib]]
+name = "BrocardFactorial"
+
+[[lean_lib]]
+name = "LehmerMahler"
+
+[[lean_lib]]
+name = "MinimalProlific"
+
+[[lean_lib]]
+name = "ClassicalNaturalDensity"
+
+[[lean_lib]]
+name = "OuroborosSuperCircuit"
+
+[[lean_lib]]
+name = "OuroborosWall4"
+
+[[lean_lib]]
+name = "OuroborosDecimalPLD"
+
+[[lean_lib]]
+name = "OuroborosConfinedCycles"
+
+[[lean_lib]]
+name = "ClassicalCollatzSuperSturmian"
+
+[[lean_lib]]
+name = "OuroborosFactorEntry"
+
+[[lean_lib]]
+name = "OuroborosBase7Basin"
+
+[[lean_lib]]
+name = "PositiveEntropyCycleExclusion"
+
+[[lean_lib]]
+name = "SuffixExpansionCycleExclusion"
+
+[[lean_lib]]
+name = "BackwardTreeCycleExclusion"
+
+[[lean_lib]]
+name = "RationalReferenceCycleExclusion"
+
+[[lean_lib]]
+name = "SweepFreeMCircuitExclusion"
+
+[[lean_lib]]
+name = "OuroborosFullMCircuitExclusion"
+
+[[lean_lib]]
+name = "ClassicalCollatzSharpMCircuit"
+
+[[lean_lib]]
+name = "FullOuroborosPositiveEntropy"
+
+[[lean_lib]]
+name = "DistributedAnchorCycleExclusion"
+
+[[lean_lib]]
+name = "GoldbachResidueCoverings"
+
+[[lean_lib]]
+name = "ZarembaPowersOf7"
+
+[[lean_lib]]
+name = "KnotVolume"
+
+[[lean_lib]]
+name = "ErdosStrausTypeII"
+
+[[lean_lib]]
+name = "ErdosTernaryReduction"
+
+[[lean_lib]]
+name = "OctalGameTwelve"
+
+[[lean_lib]]
+name = "ClimbToSquare"
+
+[[lean_lib]]
+name = "PalindromeGame"
+
+[[lean_lib]]
+name = "Free236Machines"
+
+[[lean_lib]]
+name = "Hajari15Cycles"
+
+[[lean_lib]]
+name = "XorCollatz"
+
+[[lean_lib]]
+name = "CubeRoot6Map"
+
+[[lean_lib]]
+name = "DominoFlips"
+
+[[lean_lib]]
+name = "FloorRoot3Map"
+
+[[lean_lib]]
+name = "TripleOrFlip"
+
+[[lean_lib]]
+name = "C04EvenLoops"
