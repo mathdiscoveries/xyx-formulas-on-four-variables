@@ -62,6 +62,76 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Read in full. Recalls two formulas that polynomially many binary words avoid although infinitely many factor sets occur, which is why the rigidity conjecture of the paper is kept as a conjecture."
+  - title: "Avoidability of formulas with two variables"
+    authors:
+      - "Pascal Ochem"
+      - "Matthieu Rosenfeld"
+    id: "https://doi.org/10.37236/6536"
+    type: paper
+    location: "Electronic Journal of Combinatorics 24(4) (2017), #P4.30; arXiv:1606.03955"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and metadata read only. Treats avoidability of formulas with two variables."
+  - title: "Avoidability of circular formulas"
+    authors:
+      - "Guilhem Gamard"
+      - "Pascal Ochem"
+      - "Gwenaël Richomme"
+      - "Patrice Séébold"
+    id: "https://doi.org/10.1016/j.tcs.2017.11.014"
+    type: paper
+    location: "Theoretical Computer Science 726 (2018), 1-4; arXiv:1610.04439"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and metadata read only. Treats avoidability of circular formulas."
+  - title: "On some interesting ternary formulas"
+    authors:
+      - "Pascal Ochem"
+      - "Matthieu Rosenfeld"
+    id: "arXiv:1706.03233"
+    type: paper
+    location: "https://arxiv.org/abs/1706.03233"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Avoidance bases for formulas with reversal"
+    authors:
+      - "James D. Currie"
+      - "Lucas Mol"
+      - "Narad Rampersad"
+    id: "https://arxiv.org/abs/1711.08025"
+    type: paper
+    location: "Theoretical Computer Science 738 (2018), 25-41; arXiv:1711.08025"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and metadata read only. Treats avoidance bases for formulas with reversal."
+  - title: "The Narayana Morphism and Related Words"
+    authors:
+      - "Jeffrey Shallit"
+    id: "https://arxiv.org/abs/2503.01026"
+    type: paper
+    location: "arXiv:2503.01026 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full. Studies Narayana's word, whose three binary images give the avoiding words used here."
+  - title: "The avoidability indices of formulas"
+    authors:
+      - "Pascal Ochem"
+    id: "arXiv:2612.26006"
+    type: paper
+    location: "https://arxiv.org/abs/2612.26006"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Undecidability of binary avoidability for triples of distinct variables"
+    authors:
+      - "Pascal Ochem"
+    id: "arXiv:2612.33867"
+    type: paper
+    location: "https://arxiv.org/abs/2612.33867"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
