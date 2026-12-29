@@ -8,7 +8,7 @@ figures/make_boundary_digraphs.py, come from the recorded external tree runs.
 
 Zero external dependencies (Python standard library + `ouropen_emit`). Replays:
   1. Complete S_4 orbit census of all 2^12 = 4,096 loopless digraphs on 4 vertices
-     (218 total classes, 217 non-empty), exact Lean 12-bit masks, min7/max5 antichains,
+     (218 total classes, 217 non-empty), exact Lean 12-bit masks,
      disjointness, exact 12 / 205 dichotomy, connected 4-vertex counts, and arc-count table.
   2. Narayana iterate lengths (k = 0..12, Narayana's cows recurrence), finite-prefix
      checks matching Morphisms.lean (prefix/suffix code properties are proved in Lean),
@@ -20,7 +20,7 @@ Zero external dependencies (Python standard library + `ouropen_emit`). Replays:
   4. Full unpruned 7-formula joint-avoidance binary tree (max length 50, 9,186 non-empty
      avoiding words, 18,374 tested, peak 330 at n = 15 and 21, lexicographically first
      witness) and 21-pair compatibility graph (14 edges, 7 incompatible, 3 maximal cliques
-     of sizes 5, 3, 3, independent triple {G2, G5, S10}).
+     of sizes 5, 3, 3, computed from the 7 Lean-proved incompatible pairs; the script checks the counts 14 and 3).
   5. Finite-prefix checks (length 250) on alpha(nar), beta(nar), gamma(nar), and w confirming
      avoided sets and exact shortest occurrence lengths for all non-avoided pairings.
 """
@@ -383,7 +383,7 @@ def main() -> int:
     census_rows.append(f"Total & {len(nonempty)} & {unavoid_count} & {avoid_count} & ${conn_unavoid} / {conn_avoid}$ \\\\")
     em.emit_table("census_rows", "\n".join(census_rows))
 
-    # --- 2. Narayana word, coding, and Section 1 witness contrast ---
+    # --- 2. Narayana iterate lengths, leading prefixes, and Section 1 witness contrast ---
     rows = ["0"]
     for _ in range(12):
         rows.append(apply_morph(rows[-1], NARAYANA))
